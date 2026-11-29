@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------- Fonts ---------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+
+  /* ---------- Page surfaces ---------- */
+  --text-canvas: #f7f5f0;        /* main page background (cream) */
+  --color-canvas-muted: #f2efe9;  /* footer background */
+  --color-surface: #ffffff;       /* inputs, cards, floating chips */
+
+  /* ---------- Brand red (buttons, links, logo, eyebrow text) ---------- */
+  --color-brand-50: #fbf1f1;
+  --color-brand-100: #f6e7e6;     /* blush hero panel */
+  --color-brand-200: #f1d6d6;     /* "Donor account" pill */
+  --color-brand-300: #e6bdb8;     /* pink drop on the green panel */
+  --color-brand-400: #d79ba1;     /* thin rings around the drop */
+  --color-brand-500: #c0505e;
+  --color-brand-600: #a6303f;     /* PRIMARY — buttons, links */
+  --color-brand-700: #8c2735;     /* button hover */
+  --color-brand-800: #7a2230;     /* serif headline on blush panel */
+  --color-brand-900: #5c1924;
+
+  /* ---------- Forest green (care team panel, headings) ---------- */
+  --color-forest-50: #eef2ef;
+  --color-forest-100: #d6e0da;
+  --color-forest-300: #8fa699;
+  --color-forest-500: #4a6457;
+  --color-forest-700: #2f443a;
+  --color-forest-800: #2a3d35;    /* dark care-team panel */
+  --color-forest-900: #232d28;    /* main heading text */
+
+  /* ---------- Text & lines ---------- */
+  --color-ink: #2a2a28;           /* labels, input text */
+  --color-ink-muted: #6b6a65;     /* helper text, subtitles */
+  --color-ink-subtle: #8f8d87;    /* small print */
+  --color-line: #e6e2db;          /* input borders, dividers */
+  --color-line-strong: #d4cfc6;
+
+  /* ---------- Status ---------- */
+  --color-success-50: #eaf2ec;
+  --color-success-600: #3f6b51;   /* "This email is available" */
+  --color-warning-50: #faf0dc;    /* "Welcome, Sofia" notice box */
+  --color-warning-100: #f8e6c2;   /* "Action required" badge bg */
+  --color-warning-700: #8a5a14;   /* badge text */
+  --color-danger-50: #fbecec;
+  --color-danger-600: #b42335;    /* form errors */
+
+  /* ---------- Radius ---------- */
+  --radius-field: 0.5rem;         /* inputs + buttons (8px) */
+  --radius-card: 1rem;            /* "Set your own password" card (16px) */
+  --radius-panel: 1.75rem;        /* big hero panels (28px) */
+
+  /* ---------- Shadows (very soft) ---------- */
+  --shadow-soft: 0 1px 2px rgb(35 45 40 / 0.04), 0 2px 8px rgb(35 45 40 / 0.04);
+  --shadow-chip: 0 4px 16px rgb(35 45 40 / 0.08);
+
+  /* ---------- Extra text size for the hero headline ---------- */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+}
