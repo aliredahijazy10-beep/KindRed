@@ -1,6 +1,6 @@
 type authNavigateProps = {
   to: string;
-  text: string;
+  children?: React.ReactNode;
 };
 
 export type {authNavigateProps};

@@ -1,7 +1,7 @@
-import type {titleProps} from '../types/components/title';
+import type { titleProps } from "../types/components/title";
 
-const Title = ({title}: titleProps)=>{
-    return <h1>{title}</h1>
-}
+const Title = ({ title, className }: titleProps) => {
+  return <h1 className={className}>{title}</h1>;
+};
 
 export default Title;

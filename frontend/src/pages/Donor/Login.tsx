@@ -1,7 +1,6 @@
-import Title from "../../components/Title.tsx";
 import AccountHeader from "../../components/Header/AccountHeader";
 
-const Login = () => {
+const DonorLogin = () => {
   return (
     <>
       <main className="bg-canvas">
@@ -11,4 +10,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default DonorLogin;

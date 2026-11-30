@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
+body{
+  background-color: var(--color-canvas);
+}
+
 @theme {
   /* ---------- Fonts ---------- */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Lora", ui-serif, Georgia, serif;
 
   /* ---------- Page surfaces ---------- */
-  --text-canvas: #f7f5f0;        /* main page background (cream) */
+  --color-canvas: #f7f5f0;       /* main page background (cream) */
   --color-canvas-muted: #f2efe9;  /* footer background */
   --color-surface: #ffffff;       /* inputs, cards, floating chips */
 
@@ -59,4 +63,5 @@
   /* ---------- Extra text size for the hero headline ---------- */
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
+   --text-eyebrow: 0.75rem;   /* 12px → text-eyebrow */
 }

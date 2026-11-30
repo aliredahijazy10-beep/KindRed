@@ -1,11 +1,15 @@
-import Title from "./components/Title.tsx";
-import Login from "./pages/Donor/Login.tsx";
+import { BrowserRouter , Route, Routes } from "react-router";
+import DonorLogin from "./pages/Donor/Login.tsx";
+import AdminLogin from "./pages/Admin/Login.tsx";
 
 const App = () => {
   return (
-    <>
-      <Login />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<DonorLogin />} />
+        <Route path="/admin_login" element={<AdminLogin />} />
+      </Routes>
+    </BrowserRouter>
   );
 };
 
