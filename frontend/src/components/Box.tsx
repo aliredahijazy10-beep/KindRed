@@ -1,8 +1,8 @@
 import type { boxProps } from "../types/components/box";
 
-const Box = ({ height, children, className }: boxProps) => {
+const Box = ({ height, width, children, className }: boxProps) => {
     return (
-        <section style={{ height }} className={className}>
+        <section style={{ height, width }} className={className}>
             {children}
         </section>
     )

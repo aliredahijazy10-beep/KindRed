@@ -6,7 +6,7 @@ import Box from "../Box.tsx";
 
 const AccountHeader = () => {
   return (
-    <header className="flex flex-row justify-between items-center p-4 bg-red-100">
+    <header className="flex flex-row justify-between items-center">
       <Box className="flex flex-row items-center ">
         <img
           src={logo}

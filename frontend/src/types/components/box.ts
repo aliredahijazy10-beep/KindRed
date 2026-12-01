@@ -1,6 +1,7 @@
 type boxProps = {
     height?: string;
-    children: React.ReactNode;
+    width?: string;
+    children?: React.ReactNode;
     className?: string;
 }
 

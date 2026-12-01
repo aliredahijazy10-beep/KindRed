@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 body{
+  margin: 7px;
+  padding: 7px;
+  box-sizing: border-box;
   background-color: var(--color-canvas);
 }
 
@@ -15,6 +18,7 @@ body{
   --color-surface: #ffffff;       /* inputs, cards, floating chips */
 
   /* ---------- Brand red (buttons, links, logo, eyebrow text) ---------- */
+  --color-brand: #a32d3c;        /* the drop, small top text, A+ O− B+ */
   --color-brand-50: #fbf1f1;
   --color-brand-100: #f6e7e6;     /* blush hero panel */
   --color-brand-200: #f1d6d6;     /* "Donor account" pill */
@@ -34,6 +38,7 @@ body{
   --color-forest-700: #2f443a;
   --color-forest-800: #2a3d35;    /* dark care-team panel */
   --color-forest-900: #232d28;    /* main heading text */
+  --color-brand-dark: #7c2430;   /* headline + bottom line of text 
 
   /* ---------- Text & lines ---------- */
   --color-ink: #2a2a28;           /* labels, input text */
