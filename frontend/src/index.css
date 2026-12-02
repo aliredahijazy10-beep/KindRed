@@ -68,5 +68,5 @@ body{
   /* ---------- Extra text size for the hero headline ---------- */
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
-   --text-eyebrow: 0.75rem;   /* 12px → text-eyebrow */
+  --text-eyebrow: 0.75rem;   /* 12px → text-eyebrow */
 }
