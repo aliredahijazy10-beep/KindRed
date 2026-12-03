@@ -4,12 +4,23 @@ import Title from "../../components/Title.tsx";
 import logo from "../../assets/icons/kindred-icon-1024.png";
 import TextField from "../../components/TextField.tsx";
 import Label from "../../components/Label.tsx";
+import Button from "../../components/Button.tsx";
+import Message from "../../components/Message.tsx";
+import type { messageProps } from "../../types/components/message";
 import { useState } from "react";
+import AuthNavigate from "../../components/AuthNavigate.tsx";
+import AccountFooter from "../../components/Footer/AccountFooter.tsx";
 
 const DonorLogin = () => {
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  
+  const [message, setMessage] = useState<messageProps>({
+    text: "",
+    status: null,
+  });
+
+  const donor_login = async () => {};
+
   return (
     <>
       <main>
@@ -59,7 +70,7 @@ const DonorLogin = () => {
             />
           </Box>
           <Box
-            className="flex flex-col justify-content bg-red-100 rounded-lg p-5 pl-10"
+            className="flex flex-col justify-content rounded-lg p-5 pl-10"
             height="680px"
             width="min(50%)"
           >
@@ -86,13 +97,60 @@ const DonorLogin = () => {
             <Label className="mt-4 text-eyebrow" text="Password" />
             <TextField
               placeholder="Enter Password..."
-              type="password" 
+              type="password"
               className="text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2"
               value={password}
               setText={setPassword}
             />
+            <Button
+              title="→ Sign in to KindRed"
+              onClick={donor_login}
+              className="mt-8 h-9 w-35 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
+            />
+            <Message status={message.status} text={message.text} />
+            <hr className="mt-15" />
+            <Box className="flex flex-row mt-4 gap-2">
+              <Title
+                title="New to the community?"
+                className="text-eyebrow text-gray-600"
+              />
+              <AuthNavigate to="/donor_signup">
+                <Title
+                  title="Create an account →"
+                  className="font-bold text-eyebrow text-brand hover:text-brand-dark"
+                />
+              </AuthNavigate>
+            </Box>
+            <Box className="h-20 flex flex-row mt-4 gap-2 bg-sage p-2 rounded-lg">
+              <div>
+                <Title title="🛡️" />
+              </div>
+              <div className="mt-1">
+                <Title
+                  title="Your health information stays personal."
+                  className="text-eyebrow font-bold"
+                />
+                <Title
+                  title="We only share the details needed to coordinate your response with the care team. You stay in control of your profile."
+                  className="text-eyebrow text-gray-600"
+                />
+              </div>
+            </Box>
+            <Box className="flex flex-row mt-4 gap-2">
+              <Title
+                title="🏥 Coordinating donations?"
+                className="text-eyebrow text-gray-600"
+              />
+              <AuthNavigate to="/admin_login">
+                <Title
+                  title="Use the care team sign in ↗"
+                  className="font-bold text-eyebrow text-brand hover:text-brand-dark"
+                />
+              </AuthNavigate>
+            </Box>
           </Box>
         </article>
+        <AccountFooter />
       </main>
     </>
   );

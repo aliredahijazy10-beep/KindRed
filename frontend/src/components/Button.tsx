@@ -1,9 +1,16 @@
 import type { buttonProps } from "../types/components/button";
 
-const Button = ({ text, className }: buttonProps) => {
-    return (
-        <button className={className}>{text}</button>
-    )
-}
+const Button = ({ title, className, onClick }: buttonProps) => {
+  return (
+    <button
+      className={className}
+      onClick={() => {
+        onClick?.();
+      }}
+    >
+      {title}
+    </button>
+  );
+};
 
 export default Button;

@@ -19,10 +19,10 @@ const AccountHeader = () => {
       </Box>
       <nav className="flex flex-row gap-3 bg-canvas-muted border border-none rounded-lg">
         <AuthNavigate to="/">
-          <Button text="For Donors" className="text-center text-eyebrow border border-none rounded-lg hover:bg-surface hover:cursor-pointer p-2 text-sans font-bold hover:text-brand-700"/>
+          <Button title="For Donors" className="text-center text-eyebrow border border-none rounded-lg hover:bg-surface hover:cursor-pointer p-2 text-sans font-bold hover:text-brand-700"/>
         </AuthNavigate>
         <AuthNavigate to="/admin_login">
-          <Button text="For care teams" className="text-center text-eyebrow border border-none rounded-lg hover:bg-surface hover:cursor-pointer p-2 text-sans font-bold hover:text-brand-700"/>
+          <Button title="For care teams" className="text-center text-eyebrow border border-none rounded-lg hover:bg-surface hover:cursor-pointer p-2 text-sans font-bold hover:text-brand-700"/>
         </AuthNavigate>
       </nav>
     </header>

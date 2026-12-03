@@ -16,6 +16,9 @@ body{
   --color-canvas: #f7f5f0;       /* main page background (cream) */
   --color-canvas-muted: #f2efe9;  /* footer background */
   --color-surface: #ffffff;       /* inputs, cards, floating chips */
+  --color-sage: #e8efe7;       /* light green background */
+  --color-sage-ink: #3c6b4d;   /* dark green for the shield icon */
+  --color-muted: #6b6f6a;      /* paragraph text */
 
   /* ---------- Brand red (buttons, links, logo, eyebrow text) ---------- */
   --color-brand: #a32d3c;        /* the drop, small top text, A+ O− B+ */
@@ -69,4 +72,5 @@ body{
   --text-display: 3.5rem;
   --text-display--line-height: 1.05;
   --text-eyebrow: 0.75rem;   /* 12px → text-eyebrow */
+  --text-small: 0.5rem;     /* 8px → text-small */
 }

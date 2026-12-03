@@ -1,6 +1,7 @@
 type buttonProps ={
-    text: string;
+    title: string;
     className?: string;
+    onClick?: () => void;
 }
 
 export type {buttonProps};
