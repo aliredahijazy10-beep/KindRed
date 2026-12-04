@@ -13,13 +13,17 @@ import type { messageProps } from "../../types/components/message";
 
 const DonorSignUp = () => {
   const [email, setEmail] = useState<string>("");
+  const [fullName, setFullName] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
+  const [city, setCity] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [message, setMessage] = useState<messageProps>({
     text: "",
     status: null,
   });
 
-  const donor_login = async () => {};
+  const donor_signup = async () => {};
 
   return (
     <main>
@@ -69,21 +73,41 @@ const DonorSignUp = () => {
           />
         </Box>
         <Box
-          className="flex flex-col justify-content rounded-lg p-5 pl-10"
+          className="flex flex-col justify-content rounded-lg pl-10"
           height="680px"
           width="min(50%)"
         >
           <Title
-            title="WELCOME BACK TO KINDRED"
+            title="BECOME PART OF SOMETHING GOOD"
             className="text-eyebrow text-brand"
           />
           <Title
-            title="Good to see you again."
+            title="Your kindness starts here."
             className="text-3xl font-bold mt-2"
           />
           <Title
-            title="Sign in to find local requests and keep your donation journey going."
+            title="Create your donor account. You can add your health details once you're in."
             className="text-eyebrow text-gray-600 mt-4 "
+          />
+          <Box className="flex flex-row mt-4 gap-2">
+            <div className="h-5 w-27 bg-red-100 rounded-lg flex items-center justify-center">
+              <Title
+                title="🩸Donor account"
+                className="font-bold text-eyebrow text-brand"
+              />
+            </div>
+            <Title
+              title="For people who want to give"
+              className="text-eyebrow text-gray-600"
+            />
+          </Box>
+          <Label className="mt-4 text-eyebrow" text="Full name" />
+          <TextField
+            placeholder="Enter your full name..."
+            type="text"
+            className="text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2"
+            value={fullName}
+            setText={setFullName}
           />
           <Label className="mt-4 text-eyebrow" text="Email address" />
           <TextField
@@ -93,6 +117,32 @@ const DonorSignUp = () => {
             value={email}
             setText={setEmail}
           />
+          <Title
+            title="One account per email address. Use an address you can access."
+            className="mt-2 text-eyebrow text-gray-600"
+          />
+          <Box className="flex flex-row mt-2 gap-2">
+            <div className="flex flex-col w-1/2">
+              <Label className="mt-4 text-eyebrow" text="Phone number" />
+              <TextField
+                placeholder="Enter your phone number..."
+                type="tel"
+                className="text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2"
+                value={phone}
+                setText={setPhone}
+              />
+            </div>
+            <div className="flex flex-col w-1/2">
+              <Label className="mt-4 text-eyebrow" text="City" />
+              <TextField
+                placeholder="Enter your city..."
+                type="text"
+                className="text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2"
+                value={city}
+                setText={setCity}
+              />
+            </div>
+          </Box>
           <Label className="mt-4 text-eyebrow" text="Password" />
           <TextField
             placeholder="Enter Password..."
@@ -101,55 +151,43 @@ const DonorSignUp = () => {
             value={password}
             setText={setPassword}
           />
+          <Title
+            title="At least 12 characters, with a mix of letters, numbers and symbols"
+            className="mt-2 text-eyebrow text-gray-600"
+          />
+          <Label className="mt-4 text-eyebrow" text="Confirm password" />
+          <TextField
+            placeholder="Retype Password..."
+            type="password"
+            className="text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2"
+            value={confirmPassword}
+            setText={setConfirmPassword}
+          />
           <Button
-            title="→ Sign in to KindRed"
-            onClick={donor_login}
-            className="mt-8 h-9 w-35 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
+            title="→ Create my donor account"
+            onClick={donor_signup}
+            className="mb-15 mt-4 h-9 w-45 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
           />
           <Message status={message.status} text={message.text} />
-          <hr className="mt-15" />
-          <Box className="flex flex-row mt-4 gap-2">
+          <Box className="flex flex-row gap-2">
             <Title
-              title="New to the community?"
+              title="Already part of KindRed?"
               className="text-eyebrow text-gray-600"
             />
-            <AuthNavigate to="/donor_signup">
+            <AuthNavigate to="/">
               <Title
-                title="Create an account →"
+                title="Sign in →"
                 className="font-bold text-eyebrow text-brand hover:text-brand-dark"
               />
             </AuthNavigate>
           </Box>
-          <Box className="h-20 flex flex-row mt-4 gap-2 bg-sage p-2 rounded-lg">
-            <div>
-              <Title title="🛡️" />
-            </div>
-            <div className="mt-1">
-              <Title
-                title="Your health information stays personal."
-                className="text-eyebrow font-bold"
-              />
-              <Title
-                title="We only share the details needed to coordinate your response with the care team. You stay in control of your profile."
-                className="text-eyebrow text-gray-600"
-              />
-            </div>
-          </Box>
-          <Box className="flex flex-row mt-4 gap-2">
-            <Title
-              title="🏥 Coordinating donations?"
-              className="text-eyebrow text-gray-600"
-            />
-            <AuthNavigate to="/admin_login">
-              <Title
-                title="Use the care team sign in ↗"
-                className="font-bold text-eyebrow text-brand hover:text-brand-dark"
-              />
-            </AuthNavigate>
-          </Box>
+          <Title
+            title="Creating an account doesn't confirm donation eligibility. Donation staff will assess your suitability before you give."
+            className="text-small text-gray-600 mt-2"
+          />
         </Box>
       </article>
-      <AccountFooter />
+      <AccountFooter className="mt-20" />
     </main>
   );
 };
