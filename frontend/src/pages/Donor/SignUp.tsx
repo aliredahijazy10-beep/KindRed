@@ -10,6 +10,10 @@ import Message from "../../components/Message";
 import AuthNavigate from "../../components/AuthNavigate";
 import { useState } from "react";
 import type { messageProps } from "../../types/components/message";
+import type { createAccountDto } from "../../validations/requests/auth/validate_create_account";
+import CreateAccountValidator from "../../validations/requests/auth/validate_create_account";
+import type { signUpResponseType } from "../../types/apis/auth/sign_up";
+import signUpApi from "../../utils/apis/auth/sign_up_apis";
 
 const DonorSignUp = () => {
   const [email, setEmail] = useState<string>("");
@@ -23,7 +27,48 @@ const DonorSignUp = () => {
     status: null,
   });
 
-  const donor_signup = async () => {};
+  const donor_signup = async () => {
+    const data: createAccountDto = {
+      fullName,
+      email,
+      phone: Number(phone),
+      city,
+      password,
+      confirmPassword,
+    };
+    const validation = CreateAccountValidator.safeParse(data);
+    if (validation.error) {
+      setMessage({
+        status: "error",
+        text: validation.error?.issues[0].message || "Something went wrong",
+      });
+      return;
+    }
+    const result: signUpResponseType = await signUpApi({
+      fullName: fullName,
+      email:email,
+      phone:phone,
+      city:city,
+      password: password,
+    });
+    if (result.status == "success") {
+      setMessage({
+        status: result.status,
+        text: result.text,
+      });
+      setFullName("");
+      setEmail("");
+      setPhone("");
+      setCity("");
+      setPassword("");
+      setConfirmPassword("");
+      return;
+    }
+    setMessage({
+      status: result.status,
+      text: result.text,
+    });
+  };
 
   return (
     <main>
@@ -152,7 +197,7 @@ const DonorSignUp = () => {
             setText={setPassword}
           />
           <Title
-            title="At least 12 characters, with a mix of letters, numbers and symbols"
+            title="At least 8 characters, with a mix of letters, numbers and symbols"
             className="mt-2 text-eyebrow text-gray-600"
           />
           <Label className="mt-4 text-eyebrow" text="Confirm password" />
