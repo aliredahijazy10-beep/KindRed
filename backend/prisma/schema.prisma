@@ -24,11 +24,11 @@ model User {
 
 model Donor {
   id                 Int        @id @default(autoincrement())
-  blood_type         BloodType
+  blood_type         BloodType?
   city               String
-  birth_date         DateTime   @db.Date
-  gender             Gender
-  weight_kg          Float
+  birth_date         DateTime?   @db.Date
+  gender             Gender?
+  weight_kg          Float?
   medical_notes      String?
   last_donation_date DateTime?
   user_id            Int        @unique
