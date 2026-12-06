@@ -1,7 +1,7 @@
 type signUpRequestType = {
   fullName: string;
   email: string;
-  phone: number;
+  phone: string;
   city: string;
   password: string;
 };

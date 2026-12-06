@@ -31,7 +31,7 @@ const DonorSignUp = () => {
     const data: createAccountDto = {
       fullName,
       email,
-      phone: Number(phone),
+      phone,
       city,
       password,
       confirmPassword,
@@ -47,7 +47,7 @@ const DonorSignUp = () => {
     const result: signUpResponseType = await signUpApi({
       fullName: fullName,
       email:email,
-      phone: Number(phone),
+      phone: phone,
       city:city,
       password: password,
     });

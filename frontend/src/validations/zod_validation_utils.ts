@@ -20,10 +20,9 @@ const cityValidator = z
   .min(3, "City must be at least 3 characters long")
   .max(15, "City must be at most 15 characters long");
 
-const phoneValidator = z
-  .number()
+const phoneValidator = z.string().min(6).max(20);
 
-const email = z.string()
+const email = z.string();
 
 export {
   fullNameValidator,
