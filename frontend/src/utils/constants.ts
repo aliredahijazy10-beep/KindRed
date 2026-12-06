@@ -1,0 +1,4 @@
+const SERVER_URL = import.meta.env.VITE_SERVER_BASE_URL;
+const AUTH_URL = `${SERVER_URL}/auth`;
+
+export { SERVER_URL, AUTH_URL };

@@ -47,7 +47,7 @@ const DonorSignUp = () => {
     const result: signUpResponseType = await signUpApi({
       fullName: fullName,
       email:email,
-      phone:phone,
+      phone: Number(phone),
       city:city,
       password: password,
     });
@@ -211,10 +211,10 @@ const DonorSignUp = () => {
           <Button
             title="→ Create my donor account"
             onClick={donor_signup}
-            className="mb-15 mt-4 h-9 w-45 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
+            className="mb-5 mt-4 h-9 w-45 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
           />
           <Message status={message.status} text={message.text} />
-          <Box className="flex flex-row gap-2">
+          <Box className="flex flex-row gap-2 mt-2">
             <Title
               title="Already part of KindRed?"
               className="text-eyebrow text-gray-600"

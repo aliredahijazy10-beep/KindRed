@@ -22,8 +22,6 @@ const cityValidator = z
 
 const phoneValidator = z
   .number()
-  .min(8, "Phone number must be of 8 digits")
-  .max(8, "Phone number must be of 8 digits");
 
 const email = z.string()
 
