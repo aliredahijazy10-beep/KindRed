@@ -10,8 +10,14 @@ import type { messageProps } from "../../types/components/message";
 import { useState } from "react";
 import AuthNavigate from "../../components/AuthNavigate.tsx";
 import AccountFooter from "../../components/Footer/AccountFooter.tsx";
+import { useNavigate } from "react-router";
+import type { loginDto } from "../../validations/requests/auth/validate_login";
+import loginValidator from "../../validations/requests/auth/validate_login";
+import type { loginResponseType } from "../../types/apis/auth/login";
+import { loginApi } from "../../utils/apis/auth/login_apis";
 
 const DonorLogin = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [message, setMessage] = useState<messageProps>({
@@ -19,7 +25,35 @@ const DonorLogin = () => {
     status: null,
   });
 
-  const donor_login = async () => {};
+  const donor_login = async () => {
+    const data: loginDto = {
+      email,
+      password,
+    };
+    const validation = loginValidator.safeParse(data);
+    if (validation.error) {
+      setMessage({
+        status: "error",
+        text: validation.error?.issues[0].message || "Something went wrong",
+      });
+      return;
+    }
+
+    const result: loginResponseType = await loginApi({
+      email: email,
+      password: password,
+    });
+    if (result.status == "success") {
+      setEmail("");
+      setPassword("");
+      navigate("/donor_requests");
+      return;
+    }
+    setMessage({
+      status: result.status,
+      text: result.text || "Something went wrong",
+    });
+  };
 
   return (
     <>
@@ -105,10 +139,10 @@ const DonorLogin = () => {
             <Button
               title="→ Sign in to KindRed"
               onClick={donor_login}
-              className="mt-8 h-9 w-35 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
+              className="mt-8 mb-5 h-9 w-35 text-eyebrow bg-brand text-white rounded-lg p-2 hover:bg-brand-dark"
             />
             <Message status={message.status} text={message.text} />
-            <hr className="mt-15" />
+            <hr className="mt-5" />
             <Box className="flex flex-row mt-4 gap-2">
               <Title
                 title="New to the community?"

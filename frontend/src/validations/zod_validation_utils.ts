@@ -22,11 +22,11 @@ const cityValidator = z
 
 const phoneValidator = z.string().min(6).max(20);
 
-const email = z.string();
+const emailValidator = z.email("Enter a valid email address");
 
 export {
   fullNameValidator,
-  email,
+  emailValidator,
   passwordValidator,
   confirmPasswordValidator,
   cityValidator,

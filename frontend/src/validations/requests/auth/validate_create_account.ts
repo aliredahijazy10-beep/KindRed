@@ -1,7 +1,7 @@
 import * as z from "zod";
 import {
   fullNameValidator,
-  email,
+  emailValidator,
   passwordValidator,
   confirmPasswordValidator,
   cityValidator,
@@ -11,7 +11,7 @@ import {
 const CreateAccountValidator = z
   .strictObject({
     fullName: fullNameValidator,
-    email:email,
+    email:emailValidator,
     phone: phoneValidator,
     city: cityValidator,
     password: passwordValidator,
