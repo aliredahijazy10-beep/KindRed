@@ -26,7 +26,7 @@ model Donor {
   id                 Int        @id @default(autoincrement())
   blood_type         BloodType?
   city               String
-  birth_date         DateTime?   @db.Date
+  birth_date         DateTime?  @db.Date
   gender             Gender?
   weight_kg          Float?
   medical_notes      String?
@@ -40,14 +40,15 @@ model Donor {
 }
 
 model Admin {
-  id           Int        @id @default(autoincrement())
-  work_email   String     @unique
-  organization String
-  position     String
-  work_city    String
-  user_id      Int        @unique
-  user         User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  requests     Requests[]
+  id                   Int        @id @default(autoincrement())
+  must_change_password Boolean    @default(true)
+  organization         String
+  position             String
+  work_city            String
+  user_id              Int        @unique
+  user                 User       @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  requests             Requests[]
+
   @@map("admins")
 }
 
@@ -80,7 +81,7 @@ model Response {
   updated_at   DateTime       @updatedAt
   status       ResponseStatus @default(pending)
   donor        Donor          @relation(fields: [donor_id], references: [id], onDelete: Cascade)
-  request     Requests       @relation(fields: [request_id], references: [id], onDelete: Cascade)
+  request      Requests       @relation(fields: [request_id], references: [id], onDelete: Cascade)
 
   @@unique([request_id, donor_id])
   @@index([request_id, status])

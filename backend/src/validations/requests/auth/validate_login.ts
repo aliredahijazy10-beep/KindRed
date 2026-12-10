@@ -1,9 +1,9 @@
 import * as z from "zod";
-import { emailValidator, passwordValidator } from "../../zod_validation_utils.js";
+import { emailValidator, loginPasswordValidator } from "../../zod_validation_utils.js";
 
 const loginValidator = z.strictObject({
   email: emailValidator,
-  password: passwordValidator,
+  password: loginPasswordValidator,
 });
 
 type loginDto = z.infer<typeof loginValidator>;

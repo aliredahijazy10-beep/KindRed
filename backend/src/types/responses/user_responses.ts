@@ -2,4 +2,9 @@ type LoginResponseDtoType = {
   full_name: string;
   token: string;
 };
-export type { LoginResponseDtoType };
+
+type AdminLoginResponseDtoType = LoginResponseDtoType & {
+  must_change_password: boolean;
+};
+
+export type { LoginResponseDtoType, AdminLoginResponseDtoType };

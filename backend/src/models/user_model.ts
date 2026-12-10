@@ -1,6 +1,6 @@
 import { prisma } from "../prisma/prisma.js";
 import type { UserType } from "../types/user_types.js";
-import type { Prisma } from "../generated/prisma/client.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 class UserModel {
   private static async getUserById(id: number): Promise<UserType | null> {
@@ -62,6 +62,47 @@ class UserModel {
     });
 
     return Boolean(result?.id);
+  }
+
+  public static async getAdminByEmail(email: string) {
+    return await prisma.user.findUnique({
+      where: { email },
+      include: { admin: true },
+    });
+  }
+
+  public static async getAdminById(id: number) {
+    return await prisma.user.findUnique({
+      where: { id },
+      include: { admin: true },
+    });
+  }
+
+  public static async updateAdminPassword(
+    id: number,
+    password: string,
+  ): Promise<boolean> {
+    try {
+      // nested update: changes users.password_hash and admins.must_change_password together
+      const result = await prisma.user.update({
+        where: { id },
+        data: {
+          password_hash: password,
+          admin: {
+            update: { must_change_password: false },
+          },
+        },
+      });
+      return Boolean(result?.id);
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2025" // record not found
+      ) {
+        return false;
+      }
+      throw error;
+    }
   }
 }
 
