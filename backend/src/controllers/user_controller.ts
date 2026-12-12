@@ -94,6 +94,14 @@ class UserController {
     });
   };
 
+  // POST /auth/logout: removes the token cookie (same options it was set with)
+  public static logout = async (_req: Request, res: Response): Promise<void> => {
+    const { maxAge: _maxAge, ...clearOptions } = TOKEN_COOKIE_OPTIONS;
+    res.clearCookie("token", clearOptions).status(200).json({
+      message: "Logged out",
+    });
+  };
+
   public static adminSetPassword = async (
     req: Request,
     res: Response,

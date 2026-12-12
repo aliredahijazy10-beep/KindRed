@@ -10,6 +10,7 @@ const router = Router();
 router.post("/donor_signup", donorSignUpMiddleware, UserController.donorSignUp);
 router.post("/donor_login", loginMiddleware, UserController.donorLogin);
 router.post("/admin_login", loginMiddleware, UserController.adminLogin);
+router.post("/logout", UserController.logout);
 
 router.put(
   "/admin_set_password",

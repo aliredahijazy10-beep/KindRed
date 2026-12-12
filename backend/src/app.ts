@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import cors from "cors";
 import userRoutes from "./routes/user_routes.js";
+import requestRoutes from "./routes/request_routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -23,6 +24,7 @@ app.use(
 app.use(express.json());
 
 app.use("/auth", userRoutes);
+app.use("/requests", requestRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is listening on port ${PORT}`);

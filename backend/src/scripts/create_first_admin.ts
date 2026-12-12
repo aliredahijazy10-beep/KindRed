@@ -7,7 +7,7 @@ const createFirstAdmin = async () => {
   const admin = await prisma.user.create({
     data: {
       full_name: "Ali Reda Hijazi",
-      email: "ali.reda.hijazy@gmail.com",
+      email: "ali.reda.hijazy.10@gmail.com",
       phone_nb: "71211316",
       password_hash,
       role: "admin",
