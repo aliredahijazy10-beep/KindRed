@@ -1,18 +1,30 @@
-import { BrowserRouter , Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router";
 import DonorLogin from "./pages/Donor/Login.tsx";
 import AdminLogin from "./pages/Admin/Login.tsx";
 import DonorSignUp from "./pages/Donor/SignUp.tsx";
 import DonorRequests from "./pages/Donor/Requests.tsx";
 import AdminRequests from "./pages/Admin/Requests.tsx";
+import DonorLayout from "./components/Layout/DonorLayout.tsx";
+import ComingSoon from "./pages/ComingSoon.tsx";
 
 const App = () => {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public pages */}
         <Route path="/" element={<DonorLogin />} />
         <Route path="/admin_login" element={<AdminLogin />} />
         <Route path="/donor_signup" element={<DonorSignUp />} />
-        <Route path="/donor_requests" element={<DonorRequests />} />
+
+        {/* Signed-in donor pages: share the header + sidebar */}
+        <Route element={<DonorLayout />}>
+          <Route path="/donor_requests" element={<DonorRequests />} />
+          <Route path="/donor_history" element={<ComingSoon />} />
+          <Route path="/donor_health" element={<ComingSoon />} />
+          <Route path="/donor_profile" element={<ComingSoon />} />
+        </Route>
+
+        {/* Admin pages */}
         <Route path="/admin_requests" element={<AdminRequests />} />
       </Routes>
     </BrowserRouter>

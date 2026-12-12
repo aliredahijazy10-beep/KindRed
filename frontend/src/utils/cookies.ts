@@ -17,4 +17,9 @@ const getFullNameFromCookie = () => {
   return value;
 };
 
-export { setFullNameCookie, getFullNameFromCookie };
+const clearFullNameCookie = () => {
+  document.cookie =
+    "full_name=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax";
+};
+
+export { setFullNameCookie, getFullNameFromCookie, clearFullNameCookie };
