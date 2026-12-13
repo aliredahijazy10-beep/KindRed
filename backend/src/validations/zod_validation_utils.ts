@@ -29,6 +29,40 @@ const request_idValidator = z.coerce
   .int("Invalid request id")
   .positive("Invalid request id"); // "12" from the URL → 12
 
+// Admin: creating and managing requests
+const patientNameValidator = z
+  .string()
+  .min(3, "Patient name must be at least 3 characters long")
+  .max(50, "Patient name must be at most 50 characters long");
+const hospitalNameValidator = z
+  .string()
+  .min(3, "Hospital name must be at least 3 characters long")
+  .max(100, "Hospital name must be at most 100 characters long");
+const unitsNeededValidator = z.coerce
+  .number("Units must be a number")
+  .int("Units must be a whole number")
+  .min(1, "At least 1 unit is needed")
+  .max(20, "At most 20 units per request");
+const neededByDateValidator = z.coerce
+  .date("Enter a valid date")
+  .refine((date) => date > new Date(), "The date must be in the future");
+const requestStatusValidator = z.enum(
+  ["open", "fulfilled", "cancelled", "expired"],
+  "Unknown request status",
+);
+const closeRequestStatusValidator = z.enum(
+  ["fulfilled", "cancelled"],
+  "Status must be fulfilled or cancelled",
+);
+const responseDecisionValidator = z.enum(
+  ["accepted", "rejected", "donated"],
+  "Status must be accepted, rejected or donated",
+);
+const response_idValidator = z.coerce
+  .number("Invalid response id")
+  .int("Invalid response id")
+  .positive("Invalid response id");
+
 export {
   loginPasswordValidator,
   fullNameValidator,
@@ -41,4 +75,12 @@ export {
   urgencyValidator,
   requestCityValidator,
   request_idValidator,
+  patientNameValidator,
+  hospitalNameValidator,
+  unitsNeededValidator,
+  neededByDateValidator,
+  requestStatusValidator,
+  closeRequestStatusValidator,
+  responseDecisionValidator,
+  response_idValidator,
 };
