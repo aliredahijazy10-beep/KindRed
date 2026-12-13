@@ -1,7 +1,14 @@
 import { prisma } from "../prisma/prisma.js";
-import type { DonorRequestFiltersType } from "../types/request_types.js";
+import { Prisma, type RequestStatus } from "../generated/prisma/client.js";
+import type {
+  CreateRequestType,
+  DonorRequestFiltersType,
+} from "../types/request_types.js";
 
 class RequestModel {
+
+  // ---------------- Donor ----------------
+
   // The donor row that belongs to a logged-in user (null for admins)
   public static async getDonorByUserId(user_id: number) {
     return await prisma.donor.findUnique({
@@ -66,6 +73,77 @@ class RequestModel {
     return await prisma.response.create({
       data: { request_id, donor_id }, // status is "pending" by default
     });
+  }
+
+  // ---------------- Admin ----------------
+
+  // The admin row that belongs to a logged-in user (null for donors)
+  public static async getAdminByUserId(user_id: number) {
+    return await prisma.admin.findUnique({
+      where: { user_id },
+    });
+  }
+
+  // This admin's requests, with the status of every response (for the counts)
+  public static async getAdminRequests(
+    admin_id: number,
+    status?: RequestStatus,
+  ) {
+    return await prisma.requests.findMany({
+      where: {
+        admin_id,
+        ...(status ? { status } : {}),
+      },
+      orderBy: { created_at: "desc" },
+      include: {
+        responded_requests: { select: { status: true } },
+      },
+    });
+  }
+
+  public static async createRequest(admin_id: number, data: CreateRequestType) {
+    return await prisma.requests.create({
+      data: { ...data, admin_id }, // status is "open" by default
+    });
+  }
+
+  // Every donor who responded to one request, oldest response first
+  public static async getRequestResponses(request_id: number) {
+    return await prisma.response.findMany({
+      where: { request_id },
+      orderBy: { responded_at: "asc" },
+      include: {
+        donor: {
+          select: {
+            blood_type: true,
+            city: true,
+            last_donation_date: true,
+            user: { select: { full_name: true, email: true, phone_nb: true } },
+          },
+        },
+      },
+    });
+  }
+
+  public static async updateRequestStatus(
+    request_id: number,
+    status: RequestStatus,
+  ): Promise<boolean> {
+    try {
+      const result = await prisma.requests.update({
+        where: { id: request_id },
+        data: { status },
+      });
+      return !!result;
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === "P2025"
+      ) {
+        return false;
+      }
+      throw error;
+    }
   }
 }
 
