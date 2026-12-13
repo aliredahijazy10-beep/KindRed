@@ -2,7 +2,7 @@ type textFieldProps = {
   value: string;
   defaultValue?: string;
   placeholder?: string;
-  type?: "text" | "password" | "email" | "number" | "tel";
+  type?: "text" | "password" | "email" | "number" | "tel" | "datetime-local";
   setText: React.Dispatch<React.SetStateAction<string>>;
   className?: string;
 };
