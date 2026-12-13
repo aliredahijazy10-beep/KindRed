@@ -36,6 +36,42 @@ const adminPasswordValidator = z
   .min(12, "Password must be at least 12 characters long")
   .max(50, "Password must be at most 50 characters long");
 
+// Admin: create a request
+const patientNameValidator = z
+  .string()
+  .min(3, "Patient name must be at least 3 characters long")
+  .max(50, "Patient name must be at most 50 characters long");
+
+const hospitalNameValidator = z
+  .string()
+  .min(3, "Hospital name must be at least 3 characters long")
+  .max(100, "Hospital name must be at most 100 characters long");
+
+const requestCityValidator = z
+  .string()
+  .min(2, "Enter the city")
+  .max(30, "City must be at most 30 characters long");
+
+const bloodTypeValidator = z.enum(
+  ["A_P", "A_N", "B_P", "B_N", "AB_P", "AB_N", "O_P", "O_N"],
+  "Choose a blood type",
+);
+
+const urgencyValidator = z.enum(
+  ["critical", "high", "standard"],
+  "Choose an urgency level",
+);
+
+const unitsNeededValidator = z.coerce
+  .number("Units must be a number")
+  .int("Units must be a whole number")
+  .min(1, "At least 1 unit is needed")
+  .max(20, "At most 20 units per request");
+
+const neededByDateValidator = z.coerce
+  .date("Choose the date and time")
+  .refine((date) => date > new Date(), "The date must be in the future");
+
 export {
   loginPasswordValidator,
   adminPasswordValidator,
@@ -45,4 +81,11 @@ export {
   confirmPasswordValidator,
   cityValidator,
   phoneValidator,
+  patientNameValidator,
+  hospitalNameValidator,
+  requestCityValidator,
+  bloodTypeValidator,
+  urgencyValidator,
+  unitsNeededValidator,
+  neededByDateValidator,
 };
