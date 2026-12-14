@@ -2,6 +2,7 @@ import type {
   bloodType,
   responseStatusType,
   urgencyType,
+  requestStatusType,
 } from "../types/apis/requests/donor_requests";
 
 const BLOOD_TYPE_LABELS: Record<bloodType, string> = {
@@ -66,6 +67,21 @@ const formatDate = (iso: string) =>
     year: "numeric",
   });
 
+const REQUEST_STATUS_LABELS: Record<requestStatusType, string> = {
+  open: "Open",
+  fulfilled: "Fulfilled",
+  cancelled: "Cancelled",
+  expired: "Expired",
+};
+
+// For the "New request" form: no "All" option, the admin must choose
+const BLOOD_TYPE_FORM_OPTIONS = [
+  { value: "", label: "Choose a blood type" },
+  ...BLOOD_TYPE_OPTIONS.slice(1),
+];
+
+const URGENCY_FORM_OPTIONS = URGENCY_OPTIONS.slice(1); // Critical, High, Standard
+
 export {
   BLOOD_TYPE_LABELS,
   URGENCY_LABELS,
@@ -74,4 +90,7 @@ export {
   URGENCY_OPTIONS,
   formatDateTime,
   formatDate,
+  REQUEST_STATUS_LABELS,
+  BLOOD_TYPE_FORM_OPTIONS,
+  URGENCY_FORM_OPTIONS,
 };
