@@ -5,6 +5,7 @@ import DonorSignUp from "./pages/Donor/SignUp.tsx";
 import DonorRequests from "./pages/Donor/Requests.tsx";
 import AdminRequests from "./pages/Admin/Requests.tsx";
 import NewRequest from "./pages/Admin/NewRequest.tsx";
+import RequestDetails from "./pages/Admin/RequestDetails.tsx";
 import DonorLayout from "./components/Layout/DonorLayout.tsx";
 import AdminLayout from "./components/Layout/AdminLayout.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
@@ -29,6 +30,7 @@ const App = () => {
         {/* Admin pages */}
         <Route element={<AdminLayout />}>
           <Route path="/admin_requests" element={<AdminRequests />} />
+          <Route path="/admin_requests/:request_id" element={<RequestDetails />} />
           <Route path="/admin_new_request" element={<NewRequest />} />
         </Route>
       </Routes>
