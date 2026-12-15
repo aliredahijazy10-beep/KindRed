@@ -68,7 +68,7 @@ const RequestCard = ({ request, onHelp, loading }: requestCardProps) => {
 
       {/* bottom row: my response, or the "I can help" button */}
       <div className="mt-5 flex items-center justify-between">
-        {request.my_response ? (
+        {request.my_response && request.my_response != "cancelled" ? (
           <Badge
             text={`Your response: ${RESPONSE_LABELS[request.my_response]}`}
             tone={RESPONSE_TONES[request.my_response]}
