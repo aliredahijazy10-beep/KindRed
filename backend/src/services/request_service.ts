@@ -11,6 +11,7 @@ import type {
   DonorRequestType,
   RequestResponderType,
 } from "../types/request_types.js";
+import ResponseModel from "../models/response_model.js";
 
 type DonorRequestsResultType = {
   requests: DonorRequestType[];
@@ -72,6 +73,11 @@ class RequestService {
     }
 
     const existing = await RequestModel.getResponse(request_id, donor.id);
+    if (existing && existing.status == "cancelled") {
+      // they withdrew earlier and changed their mind: reuse the same row
+      await ResponseModel.updateResponseStatus(existing.id, "pending");
+      return 201;
+    }
     if (existing) {
       return 409; // already responded
     }
