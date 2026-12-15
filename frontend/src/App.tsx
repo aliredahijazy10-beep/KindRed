@@ -9,6 +9,7 @@ import RequestDetails from "./pages/Admin/RequestDetails.tsx";
 import DonorLayout from "./components/Layout/DonorLayout.tsx";
 import AdminLayout from "./components/Layout/AdminLayout.tsx";
 import ComingSoon from "./pages/ComingSoon.tsx";
+import DonorHistory from "./pages/Donor/History.tsx";
 
 const App = () => {
   return (
@@ -22,7 +23,7 @@ const App = () => {
         {/* Signed-in donor pages: share the header + sidebar */}
         <Route element={<DonorLayout />}>
           <Route path="/donor_requests" element={<DonorRequests />} />
-          <Route path="/donor_history" element={<ComingSoon />} />
+          <Route path="/donor_history" element={<DonorHistory />} />
           <Route path="/donor_health" element={<ComingSoon />} />
           <Route path="/donor_profile" element={<ComingSoon />} />
         </Route>
@@ -30,7 +31,10 @@ const App = () => {
         {/* Admin pages */}
         <Route element={<AdminLayout />}>
           <Route path="/admin_requests" element={<AdminRequests />} />
-          <Route path="/admin_requests/:request_id" element={<RequestDetails />} />
+          <Route
+            path="/admin_requests/:request_id"
+            element={<RequestDetails />}
+          />
           <Route path="/admin_new_request" element={<NewRequest />} />
         </Route>
       </Routes>
