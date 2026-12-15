@@ -2,6 +2,31 @@ import { prisma } from "../prisma/prisma.js";
 import type { ResponseStatus } from "../generated/prisma/client.js";
 
 class ResponseModel {
+
+    // ---------------- Donor ----------------
+
+  // Every response of one donor, newest first, with its request and the admin's name
+  public static async getDonorResponses(donor_id: number) {
+    return await prisma.response.findMany({
+      where: { donor_id },
+      orderBy: { responded_at: "desc" },
+      include: {
+        request: {
+          include: {
+            admin: {
+              select: {
+                organization: true,
+                user: { select: { full_name: true } },
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  // ---------------- Admin + Donor ----------------
+  
   // The response + the request it belongs to (to check the admin and the request status)
   public static async getResponseById(response_id: number) {
     return await prisma.response.findUnique({
