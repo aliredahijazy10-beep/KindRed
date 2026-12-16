@@ -8,9 +8,9 @@ import NewRequest from "./pages/Admin/NewRequest.tsx";
 import RequestDetails from "./pages/Admin/RequestDetails.tsx";
 import DonorLayout from "./components/Layout/DonorLayout.tsx";
 import AdminLayout from "./components/Layout/AdminLayout.tsx";
-import ComingSoon from "./pages/ComingSoon.tsx";
 import DonorHistory from "./pages/Donor/History.tsx";
 import DonorHealth from "./pages/Donor/Health.tsx";
+import DonorProfile from "./pages/Donor/Profile.tsx";
 
 const App = () => {
   return (
@@ -26,7 +26,7 @@ const App = () => {
           <Route path="/donor_requests" element={<DonorRequests />} />
           <Route path="/donor_history" element={<DonorHistory />} />
           <Route path="/donor_health" element={<DonorHealth />} />
-          <Route path="/donor_profile" element={<ComingSoon />} />
+          <Route path="/donor_profile" element={<DonorProfile />} />
         </Route>
 
         {/* Admin pages */}

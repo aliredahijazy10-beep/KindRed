@@ -1,0 +1,255 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
+import Label from "../../components/Label";
+import TextField from "../../components/TextField";
+import Button from "../../components/Button";
+import Message from "../../components/Message";
+import type { messageProps } from "../../types/components/message";
+import updateProfileValidator from "../../validations/requests/donors/validate_update_profile";
+import changePasswordValidator from "../../validations/requests/donors/validate_change_password";
+import { getMyDonorApi } from "../../utils/apis/donors/get_my_donor_apis";
+import { updateProfileApi } from "../../utils/apis/donors/update_profile_apis";
+import { changePasswordApi } from "../../utils/apis/donors/change_password_apis";
+import { setFullNameCookie } from "../../utils/cookies";
+import { formatDate } from "../../utils/labels";
+
+const inputClassName =
+  "text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2";
+const labelClassName = "text-eyebrow font-semibold text-ink";
+const buttonClassName =
+  "rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark hover:cursor-pointer";
+
+const DonorProfile = () => {
+  const navigate = useNavigate();
+
+  // account (read-only)
+  const [email, setEmail] = useState<string>("");
+  const [memberSince, setMemberSince] = useState<string>("");
+
+  // profile form
+  const [fullName, setFullName] = useState<string>("");
+  const [phone, setPhone] = useState<string>("");
+  const [city, setCity] = useState<string>("");
+  const [profileMessage, setProfileMessage] = useState<messageProps>({
+    text: "",
+    status: null,
+  });
+
+  // password form
+  const [currentPassword, setCurrentPassword] = useState<string>("");
+  const [newPassword, setNewPassword] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [passwordMessage, setPasswordMessage] = useState<messageProps>({
+    text: "",
+    status: null,
+  });
+
+  const [loading, setLoading] = useState<boolean>(true);
+
+  // fill the form with what's saved
+  useEffect(() => {
+    const load = async () => {
+      const result = await getMyDonorApi();
+      setLoading(false);
+
+      if (result.status == "error" || !result.donor) {
+        if (result.unauthorized) {
+          navigate("/");
+          return;
+        }
+        setProfileMessage({
+          status: "error",
+          text: result.text || "Something went wrong",
+        });
+        return;
+      }
+
+      const donor = result.donor;
+      setEmail(donor.email);
+      setMemberSince(donor.member_since);
+      setFullName(donor.full_name);
+      setPhone(donor.phone);
+      setCity(donor.city);
+    };
+    load();
+  }, []);
+
+  const save_profile = async () => {
+    const result = updateProfileValidator.safeParse({
+      full_name: fullName,
+      phone,
+      city,
+    });
+
+    if (!result.success) {
+      setProfileMessage({
+        status: "error",
+        text: result.error.issues[0]?.message ?? "Invalid input",
+      });
+      return;
+    }
+
+    const response = await updateProfileApi(result.data);
+
+    if (response.unauthorized) {
+      navigate("/");
+      return;
+    }
+    if (response.status == "success") {
+      setFullNameCookie(result.data.full_name); // the header shows the new name
+    }
+    setProfileMessage({ status: response.status, text: response.text });
+  };
+
+  const change_password = async () => {
+    const result = changePasswordValidator.safeParse({
+      current_password: currentPassword,
+      new_password: newPassword,
+      confirm_password: confirmPassword,
+    });
+
+    if (!result.success) {
+      setPasswordMessage({
+        status: "error",
+        text: result.error.issues[0]?.message ?? "Invalid input",
+      });
+      return;
+    }
+
+    const response = await changePasswordApi(result.data);
+
+    if (response.unauthorized) {
+      navigate("/");
+      return;
+    }
+    if (response.status == "success") {
+      // empty the fields so the passwords don't stay on screen
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    }
+    setPasswordMessage({ status: response.status, text: response.text });
+  };
+
+  if (loading) {
+    return <p className="text-ink-muted">Loading...</p>;
+  }
+
+  return (
+    <>
+      <p className="text-eyebrow font-semibold text-brand">
+        YOUR KINDRED / PROFILE
+      </p>
+      <h1 className="mt-3 text-4xl font-semibold text-ink">Your account.</h1>
+      <p className="mt-3 mb-8 text-ink-muted">
+        Keep your contact details current so the care team can reach you.
+      </p>
+
+      {/* ---------- Account (read-only) ---------- */}
+      <section className="mb-6 flex max-w-3xl items-center justify-between rounded-2xl border border-line bg-white p-6">
+        <div>
+          <p className="text-eyebrow text-ink-muted">Email (used to sign in)</p>
+          <p className="mt-1 font-semibold text-ink">{email}</p>
+        </div>
+        <div className="text-right">
+          <p className="text-eyebrow text-ink-muted">Member since</p>
+          <p className="mt-1 font-semibold text-ink">
+            {memberSince ? formatDate(memberSince) : "—"}
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- Contact details ---------- */}
+      <section className="mb-6 max-w-3xl rounded-2xl border border-line bg-white p-8">
+        <h2 className="mb-4 font-semibold text-ink">Contact details</h2>
+        <div className="grid grid-cols-2 gap-5">
+          <div className="col-span-2 flex flex-col">
+            <Label text="Full name" className={labelClassName} />
+            <TextField
+              value={fullName}
+              setText={setFullName}
+              className={inputClassName}
+            />
+          </div>
+          <div className="flex flex-col">
+            <Label text="Phone number" className={labelClassName} />
+            <TextField
+              value={phone}
+              setText={setPhone}
+              type="tel"
+              className={inputClassName}
+            />
+          </div>
+          <div className="flex flex-col">
+            <Label text="City" className={labelClassName} />
+            <TextField
+              value={city}
+              setText={setCity}
+              className={inputClassName}
+            />
+          </div>
+        </div>
+        <div className="mt-6">
+          <Message status={profileMessage.status} text={profileMessage.text} />
+        </div>
+        <div className="mt-6 flex justify-end">
+          <Button
+            title="Save changes"
+            onClick={save_profile}
+            className={buttonClassName}
+          />
+        </div>
+      </section>
+
+      {/* ---------- Password ---------- */}
+      <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
+        <h2 className="mb-4 font-semibold text-ink">Change password</h2>
+        <div className="grid grid-cols-2 gap-5">
+          <div className="col-span-2 flex flex-col">
+            <Label text="Current password" className={labelClassName} />
+            <TextField
+              value={currentPassword}
+              setText={setCurrentPassword}
+              type="password"
+              className={inputClassName}
+            />
+          </div>
+          <div className="flex flex-col">
+            <Label text="New password" className={labelClassName} />
+            <TextField
+              value={newPassword}
+              setText={setNewPassword}
+              type="password"
+              placeholder="8 to 20 characters"
+              className={inputClassName}
+            />
+          </div>
+          <div className="flex flex-col">
+            <Label text="Confirm new password" className={labelClassName} />
+            <TextField
+              value={confirmPassword}
+              setText={setConfirmPassword}
+              type="password"
+              className={inputClassName}
+            />
+          </div>
+        </div>
+        <div className="mt-6">
+          <Message
+            status={passwordMessage.status}
+            text={passwordMessage.text}
+          />
+        </div>
+        <div className="mt-6 flex justify-end">
+          <Button
+            title="Change password"
+            onClick={change_password}
+            className={buttonClassName}
+          />
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default DonorProfile;
