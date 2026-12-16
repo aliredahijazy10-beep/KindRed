@@ -4,6 +4,7 @@ import type {
   urgencyType,
   requestStatusType,
 } from "../types/apis/requests/donor_requests";
+import type { genderType } from "../types/apis/donors/donor_profile";
 
 const BLOOD_TYPE_LABELS: Record<bloodType, string> = {
   A_P: "A+",
@@ -82,6 +83,25 @@ const BLOOD_TYPE_FORM_OPTIONS = [
 
 const URGENCY_FORM_OPTIONS = URGENCY_OPTIONS.slice(1); // Critical, High, Standard
 
+const GENDER_LABELS: Record<genderType, string> = {
+  male: "Male",
+  female: "Female",
+};
+
+// Health form: "" = not filled in yet
+const HEALTH_BLOOD_TYPE_OPTIONS = [
+  { value: "", label: "I don't know yet" },
+  ...BLOOD_TYPE_OPTIONS.slice(1),
+];
+
+const GENDER_OPTIONS = [
+  { value: "", label: "Prefer not to say" },
+  ...Object.entries(GENDER_LABELS).map(([value, label]) => ({ value, label })),
+];
+
+// "2026-03-14T00:00:00.000Z" → "2026-03-14" (what <input type="date"> expects)
+const toDateInput = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
+
 export {
   BLOOD_TYPE_LABELS,
   URGENCY_LABELS,
@@ -93,4 +113,8 @@ export {
   REQUEST_STATUS_LABELS,
   BLOOD_TYPE_FORM_OPTIONS,
   URGENCY_FORM_OPTIONS,
+  GENDER_LABELS,
+  HEALTH_BLOOD_TYPE_OPTIONS,
+  GENDER_OPTIONS,
+  toDateInput,
 };
