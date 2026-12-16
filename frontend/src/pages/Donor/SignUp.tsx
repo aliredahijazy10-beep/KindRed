@@ -73,7 +73,7 @@ const DonorSignUp = () => {
   return (
     <main>
       <AccountHeader />
-      <article className="flex flex-row mt-8">
+      <article className="flex flex-row mt-8 mb-20 px-6">
         <Box
           className="flex flex-col justify-content bg-red-100 rounded-lg p-5"
           height="680px"
@@ -232,7 +232,7 @@ const DonorSignUp = () => {
           />
         </Box>
       </article>
-      <AccountFooter className="mt-20" />
+      <AccountFooter />
     </main>
   );
 };

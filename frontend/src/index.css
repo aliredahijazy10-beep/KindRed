@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 body{
-  margin: 7px;
-  padding: 7px;
+  margin: 0px;
+  padding: 0px;
   box-sizing: border-box;
   background-color: var(--color-canvas);
 }

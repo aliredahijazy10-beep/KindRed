@@ -4,7 +4,7 @@ import type { AccountFooterProps } from "../../types/components/account_footer.t
 
 const AccountFooter = ({ className }: AccountFooterProps) => {
   return (
-    <footer className={`bg-canvas-muted mt-8 h-40 p-7 ${className || ''}`}>
+    <footer className={`bg-canvas-muted h-40 p-7 ${className || ''}`}>
       <Box className="flex flex-row justify-between items-center">
         <div>
           <Title title="KindRed" className="text-sans font-bold" />

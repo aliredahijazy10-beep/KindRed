@@ -95,7 +95,7 @@ const AdminLayout = () => {
         </main>
       </div>
 
-      <AccountFooter className="mt-0" />
+      <AccountFooter />
     </div>
   );
 };

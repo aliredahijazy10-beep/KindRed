@@ -116,7 +116,7 @@ const AdminLogin = () => {
   return (
     <main>
       <AccountHeader />
-      <article className="flex flex-row mt-8">
+      <article className="flex flex-row mt-8 mb-8 px-6">
         <Box
           className="flex flex-col bg-forest-800 rounded-lg p-5"
           height="680px"

@@ -59,7 +59,7 @@ const DonorLogin = () => {
     <>
       <main>
         <AccountHeader />
-        <article className="flex flex-row mt-8">
+        <article className="flex flex-row mt-8 mb-8 px-6">
           <Box
             className="flex flex-col justify-content bg-red-100 rounded-lg p-5"
             height="680px"
