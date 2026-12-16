@@ -63,6 +63,22 @@ const response_idValidator = z.coerce
   .int("Invalid response id")
   .positive("Invalid response id");
 
+// Donor: health details (all optional on the page, so the schemas use .nullable())
+const genderValidator = z.enum(["male", "female"], "Unknown gender");
+const birthDateValidator = z.coerce
+  .date("Enter a valid birth date")
+  .refine((date) => date < new Date(), "Birth date must be in the past");
+const weightValidator = z.coerce
+  .number("Weight must be a number")
+  .min(30, "Weight must be at least 30 kg")
+  .max(250, "Weight must be at most 250 kg");
+const medicalNotesValidator = z
+  .string()
+  .max(500, "Medical notes must be at most 500 characters long");
+const lastDonationDateValidator = z.coerce
+  .date("Enter a valid date")
+  .refine((date) => date <= new Date(), "Last donation can't be in the future");
+
 export {
   loginPasswordValidator,
   fullNameValidator,
@@ -83,4 +99,9 @@ export {
   closeRequestStatusValidator,
   responseDecisionValidator,
   response_idValidator,
+  genderValidator,
+  birthDateValidator,
+  weightValidator,
+  medicalNotesValidator,
+  lastDonationDateValidator,
 };
