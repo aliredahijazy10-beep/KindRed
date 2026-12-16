@@ -131,6 +131,15 @@ const DonorProfile = () => {
     setPasswordMessage({ status: response.status, text: response.text });
   };
 
+  // "Ali Reda" → "AR" (for the preview box)
+  const initials = fullName
+    .split(" ")
+    .filter((part) => part != "")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   if (loading) {
     return <p className="text-ink-muted">Loading...</p>;
   }
@@ -145,109 +154,152 @@ const DonorProfile = () => {
         Keep your contact details current so the care team can reach you.
       </p>
 
-      {/* ---------- Account (read-only) ---------- */}
-      <section className="mb-6 flex max-w-3xl items-center justify-between rounded-2xl border border-line bg-white p-6">
-        <div>
-          <p className="text-eyebrow text-ink-muted">Email (used to sign in)</p>
-          <p className="mt-1 font-semibold text-ink">{email}</p>
-        </div>
-        <div className="text-right">
-          <p className="text-eyebrow text-ink-muted">Member since</p>
-          <p className="mt-1 font-semibold text-ink">
-            {memberSince ? formatDate(memberSince) : "—"}
-          </p>
-        </div>
-      </section>
+      <div className="flex items-start gap-8">
+        {/* ---------- Left: the forms ---------- */}
+        <div className="max-w-3xl flex-1">
+          {/* ---------- Account (read-only) ---------- */}
+          <section className="mb-6 flex max-w-3xl items-center justify-between rounded-2xl border border-line bg-white p-6">
+            <div>
+              <p className="text-eyebrow text-ink-muted">
+                Email (used to sign in)
+              </p>
+              <p className="mt-1 font-semibold text-ink">{email}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-eyebrow text-ink-muted">Member since</p>
+              <p className="mt-1 font-semibold text-ink">
+                {memberSince ? formatDate(memberSince) : "—"}
+              </p>
+            </div>
+          </section>
 
-      {/* ---------- Contact details ---------- */}
-      <section className="mb-6 max-w-3xl rounded-2xl border border-line bg-white p-8">
-        <h2 className="mb-4 font-semibold text-ink">Contact details</h2>
-        <div className="grid grid-cols-2 gap-5">
-          <div className="col-span-2 flex flex-col">
-            <Label text="Full name" className={labelClassName} />
-            <TextField
-              value={fullName}
-              setText={setFullName}
-              className={inputClassName}
-            />
-          </div>
-          <div className="flex flex-col">
-            <Label text="Phone number" className={labelClassName} />
-            <TextField
-              value={phone}
-              setText={setPhone}
-              type="tel"
-              className={inputClassName}
-            />
-          </div>
-          <div className="flex flex-col">
-            <Label text="City" className={labelClassName} />
-            <TextField
-              value={city}
-              setText={setCity}
-              className={inputClassName}
-            />
-          </div>
-        </div>
-        <div className="mt-6">
-          <Message status={profileMessage.status} text={profileMessage.text} />
-        </div>
-        <div className="mt-6 flex justify-end">
-          <Button
-            title="Save changes"
-            onClick={save_profile}
-            className={buttonClassName}
-          />
-        </div>
-      </section>
+          {/* ---------- Contact details ---------- */}
+          <section className="mb-6 max-w-3xl rounded-2xl border border-line bg-white p-8">
+            <h2 className="mb-4 font-semibold text-ink">Contact details</h2>
+            <div className="grid grid-cols-2 gap-5">
+              <div className="col-span-2 flex flex-col">
+                <Label text="Full name" className={labelClassName} />
+                <TextField
+                  value={fullName}
+                  setText={setFullName}
+                  className={inputClassName}
+                />
+              </div>
+              <div className="flex flex-col">
+                <Label text="Phone number" className={labelClassName} />
+                <TextField
+                  value={phone}
+                  setText={setPhone}
+                  type="tel"
+                  className={inputClassName}
+                />
+              </div>
+              <div className="flex flex-col">
+                <Label text="City" className={labelClassName} />
+                <TextField
+                  value={city}
+                  setText={setCity}
+                  className={inputClassName}
+                />
+              </div>
+            </div>
+            <div className="mt-6">
+              <Message
+                status={profileMessage.status}
+                text={profileMessage.text}
+              />
+            </div>
+            <div className="mt-6 flex justify-end">
+              <Button
+                title="Save changes"
+                onClick={save_profile}
+                className={buttonClassName}
+              />
+            </div>
+          </section>
 
-      {/* ---------- Password ---------- */}
-      <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
-        <h2 className="mb-4 font-semibold text-ink">Change password</h2>
-        <div className="grid grid-cols-2 gap-5">
-          <div className="col-span-2 flex flex-col">
-            <Label text="Current password" className={labelClassName} />
-            <TextField
-              value={currentPassword}
-              setText={setCurrentPassword}
-              type="password"
-              className={inputClassName}
-            />
-          </div>
-          <div className="flex flex-col">
-            <Label text="New password" className={labelClassName} />
-            <TextField
-              value={newPassword}
-              setText={setNewPassword}
-              type="password"
-              placeholder="8 to 20 characters"
-              className={inputClassName}
-            />
-          </div>
-          <div className="flex flex-col">
-            <Label text="Confirm new password" className={labelClassName} />
-            <TextField
-              value={confirmPassword}
-              setText={setConfirmPassword}
-              type="password"
-              className={inputClassName}
-            />
-          </div>
+          {/* ---------- Password ---------- */}
+          <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
+            <h2 className="mb-4 font-semibold text-ink">Change password</h2>
+            <div className="grid grid-cols-2 gap-5">
+              <div className="col-span-2 flex flex-col">
+                <Label text="Current password" className={labelClassName} />
+                <TextField
+                  value={currentPassword}
+                  setText={setCurrentPassword}
+                  type="password"
+                  className={inputClassName}
+                />
+              </div>
+              <div className="flex flex-col">
+                <Label text="New password" className={labelClassName} />
+                <TextField
+                  value={newPassword}
+                  setText={setNewPassword}
+                  type="password"
+                  placeholder="8 to 20 characters"
+                  className={inputClassName}
+                />
+              </div>
+              <div className="flex flex-col">
+                <Label text="Confirm new password" className={labelClassName} />
+                <TextField
+                  value={confirmPassword}
+                  setText={setConfirmPassword}
+                  type="password"
+                  className={inputClassName}
+                />
+              </div>
+            </div>
+            <div className="mt-6">
+              <Message
+                status={passwordMessage.status}
+                text={passwordMessage.text}
+              />
+            </div>
+            <div className="mt-6 flex justify-end">
+              <Button
+                title="Change password"
+                onClick={change_password}
+                className={buttonClassName}
+              />
+            </div>
+          </section>
         </div>
-        <div className="mt-6">
-          <Message
-            status={passwordMessage.status}
-            text={passwordMessage.text}
-          />
-        </div>
-        <div className="mt-6 flex justify-end">
-          <Button
-            title="Change password"
-            onClick={change_password}
-            className={buttonClassName}
-          />
-        </div>
-      </section>
+
+        {/* ---------- Right: side boxes ---------- */}
+        <aside className="sticky top-8 flex w-72 shrink-0 flex-col gap-5">
+          {/* Box 1: what the care team sees (updates while typing) */}
+          <div className="rounded-2xl border border-line bg-white p-6">
+            <p className="text-eyebrow font-semibold text-ink-muted">
+              WHAT THE CARE TEAM SEES
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="flex size-10 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand">
+                {initials}
+              </span>
+              <div>
+                <p className="font-semibold text-ink">{fullName || "—"}</p>
+                <p className="text-eyebrow text-ink-muted">{city || "—"}</p>
+              </div>
+            </div>
+            <p className="mt-4 text-eyebrow text-ink-muted">Phone</p>
+            <p className="text-sm font-semibold text-ink">{phone || "—"}</p>
+          </div>
+
+          {/* Box 2: password tips */}
+          <div className="rounded-2xl bg-sage p-6">
+            <p className="text-eyebrow font-semibold text-sage-ink">
+              🔒 A GOOD PASSWORD
+            </p>
+            <ul className="mt-3 flex list-disc flex-col gap-1 pl-4 text-eyebrow text-ink">
+              <li>8 to 20 characters long</li>
+              <li>Mixes letters, numbers and symbols</li>
+              <li>Isn't used on any other website</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
     </>
   );
 };
