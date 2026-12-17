@@ -92,6 +92,17 @@ const lastDonationDateValidator = z.coerce
   .date("Enter a valid date")
   .refine((date) => date <= new Date(), "Last donation can't be in the future");
 
+// Admins
+const positionValidator = z
+  .string()
+  .min(2, "Position must be at least 2 characters long")
+  .max(40, "Position must be at most 40 characters long");
+
+const workCityValidator = z
+  .string()
+  .min(2, "Work city must be at least 2 characters long")
+  .max(30, "Work city must be at most 30 characters long");
+
 export {
   loginPasswordValidator,
   adminPasswordValidator,
@@ -113,4 +124,6 @@ export {
   weightValidator,
   medicalNotesValidator,
   lastDonationDateValidator,
+  positionValidator,
+  workCityValidator,
 };
