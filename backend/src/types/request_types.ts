@@ -53,6 +53,7 @@ type AdminRequestType = {
   urgency: Urgency;
   status: RequestStatus;
   created_at: Date;
+  updated_at: Date; // when the request was last changed (closed)
   responses: ResponseCountsType;
 };
 

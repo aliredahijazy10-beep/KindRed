@@ -104,6 +104,7 @@ class RequestService {
       urgency: row.urgency,
       status: row.status,
       created_at: row.created_at,
+      updated_at: row.updated_at,
       responses: {
         total: statuses.length,
         pending: statuses.filter((r) => r.status == "pending").length,
