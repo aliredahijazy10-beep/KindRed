@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: "/admin_requests", label: "Requests", icon: "▤", end: false },
   { to: "/admin_new_request", label: "New request", icon: "+", end: true },
   { to: "/admin_team", label: "Team", icon: "☷", end: true },
+  { to: "/admin_profile", label: "Profile", icon: "☺", end: true },
 ];
 
 const AdminLayout = () => {

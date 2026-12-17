@@ -12,6 +12,7 @@ import DonorHistory from "./pages/Donor/History.tsx";
 import DonorHealth from "./pages/Donor/Health.tsx";
 import DonorProfile from "./pages/Donor/Profile.tsx";
 import AdminTeam from "./pages/Admin/Team.tsx";
+import AdminProfile from "./pages/Admin/Profile.tsx";
 
 const App = () => {
   return (
@@ -39,6 +40,7 @@ const App = () => {
           />
           <Route path="/admin_new_request" element={<NewRequest />} />
           <Route path="/admin_team" element={<AdminTeam />} />
+          <Route path="/admin_profile" element={<AdminProfile />} />
         </Route>
       </Routes>
     </BrowserRouter>
