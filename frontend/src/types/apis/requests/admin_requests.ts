@@ -23,6 +23,7 @@ type adminRequestType = {
   urgency: urgencyType;
   status: requestStatusType;
   created_at: string;
+  updated_at: string; // when it was closed
   responses: responseCountsType;
 };
 
