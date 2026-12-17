@@ -14,6 +14,16 @@ const loginPasswordValidator = z
   .min(1, "Password is required")
   .max(50);
 
+// Admins
+const positionValidator = z
+  .string()
+  .min(2, "Position must be at least 2 characters long")
+  .max(40, "Position must be at most 40 characters long");
+const workCityValidator = z
+  .string()
+  .min(2, "Work city must be at least 2 characters long")
+  .max(30, "Work city must be at most 30 characters long");
+
 // Requests
 const bloodTypeValidator = z.enum(
   ["A_P", "A_N", "B_P", "B_N", "AB_P", "AB_N", "O_P", "O_N"],
@@ -104,4 +114,6 @@ export {
   weightValidator,
   medicalNotesValidator,
   lastDonationDateValidator,
+  positionValidator,
+  workCityValidator,
 };
