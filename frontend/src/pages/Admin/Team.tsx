@@ -107,9 +107,9 @@ const AdminTeam = () => {
         Everyone here works for the same organization and can manage requests.
       </p>
 
-      <div className="flex items-start gap-8">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
         {/* ---------- Left: the team list ---------- */}
-        <section className="max-w-3xl flex-1 rounded-2xl border border-line bg-white p-8">
+        <section className="max-w-3xl flex-1 rounded-2xl border border-line bg-white p-5 sm:p-8">
           <h2 className="mb-4 font-semibold text-ink">
             Members <span className="text-ink-muted">({team.length})</span>
           </h2>
@@ -120,7 +120,7 @@ const AdminTeam = () => {
             {team.map((member) => (
               <div
                 key={member.user_id}
-                className="flex items-center justify-between py-4"
+                className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
                   <p className="font-semibold text-ink">
@@ -138,7 +138,7 @@ const AdminTeam = () => {
                     {member.email} · {member.phone}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-sm font-semibold text-ink">
                     {member.requests_count} requests
                   </p>
@@ -152,7 +152,7 @@ const AdminTeam = () => {
         </section>
 
         {/* ---------- Right: add a team member ---------- */}
-        <aside className="w-80 shrink-0 rounded-2xl border border-line bg-white p-6">
+        <aside className="w-full rounded-2xl border border-line bg-white p-6 lg:w-80 lg:shrink-0">
           <h2 className="mb-4 font-semibold text-ink">Add a team member</h2>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col">

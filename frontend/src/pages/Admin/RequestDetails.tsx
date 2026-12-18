@@ -142,8 +142,8 @@ const RequestDetails = () => {
       </button>
 
       {/* ---------- Request summary ---------- */}
-      <section className="rounded-2xl border border-line bg-white p-8">
-        <div className="flex items-start justify-between">
+      <section className="rounded-2xl border border-line bg-white p-5 sm:p-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-center gap-5">
             <div className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-3xl text-brand">
               {BLOOD_TYPE_LABELS[request.blood_type]}
@@ -209,8 +209,8 @@ const RequestDetails = () => {
           No donors have responded yet.
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-line bg-white">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+          <table className="w-full min-w-[800px] text-left text-sm">
             <thead className="bg-canvas-muted text-eyebrow text-ink-muted">
               <tr>
                 <th className="px-5 py-3">Donor</th>

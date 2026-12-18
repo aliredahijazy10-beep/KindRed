@@ -46,9 +46,9 @@ const DonorSignUp = () => {
     }
     const result: signUpResponseType = await signUpApi({
       fullName: fullName,
-      email:email,
+      email: email,
       phone: phone,
-      city:city,
+      city: city,
       password: password,
     });
     if (result.status == "success") {
@@ -73,19 +73,15 @@ const DonorSignUp = () => {
   return (
     <main>
       <AccountHeader />
-      <article className="flex flex-row mt-8 mb-20 px-6">
-        <Box
-          className="flex flex-col justify-content bg-red-100 rounded-lg p-5"
-          height="680px"
-          width="min(50%)"
-        >
+      <article className="flex flex-col mt-8 mb-20 px-6 lg:flex-row">
+        <Box className="order-last mt-8 flex flex-col justify-content bg-red-100 rounded-lg p-5 lg:order-none lg:mt-0 lg:h-[680px] lg:w-1/2">
           <Title
             title="GIVE A LITTLE. CHANGE A LIFE"
             className="text-eyebrow text-brand"
           />
           <Title
             title="We have more in common than we think."
-            className="text-display text-brand-dark font-serif mt-4"
+            className="text-5xl lg:text-display text-brand-dark font-serif mt-4"
           />
           <Title
             title="Your next donation could be someone's next chapter. Join a community that shows up for each other."
@@ -100,14 +96,14 @@ const DonorSignUp = () => {
                 className="w-40 h-40 flex items-center justify-center m-auto"
               />
             </Box>
-            <span className="mr-70 mb-20 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
+            <span className="mr-32 mb-20 sm:mr-70 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
               <span className="text-brand text-xl">♡</span>
               <Title
                 title="People helping people"
                 className="ml-1 text-eyebrow font-bold"
               />
             </span>
-            <span className="tracking-widest ml-70 mt-30 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
+            <span className="tracking-widest ml-32 mt-30 sm:ml-70 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
               <Title title="A- O+ B+" className="text-brand" />
             </span>
           </Box>
@@ -117,11 +113,7 @@ const DonorSignUp = () => {
             className="text-eyebrow text-brand-dark font-serif"
           />
         </Box>
-        <Box
-          className="flex flex-col justify-content rounded-lg pl-10"
-          height="680px"
-          width="min(50%)"
-        >
+        <Box className="flex w-full flex-col justify-content rounded-lg lg:h-[680px] lg:w-1/2 lg:pl-10">
           <Title
             title="BECOME PART OF SOMETHING GOOD"
             className="text-eyebrow text-brand"
@@ -166,8 +158,8 @@ const DonorSignUp = () => {
             title="One account per email address. Use an address you can access."
             className="mt-2 text-eyebrow text-gray-600"
           />
-          <Box className="flex flex-row mt-2 gap-2">
-            <div className="flex flex-col w-1/2">
+          <Box className="flex flex-col mt-2 gap-2 sm:flex-row">
+            <div className="flex flex-col sm:w-1/2">
               <Label className="mt-4 text-eyebrow" text="Phone number" />
               <TextField
                 placeholder="Enter your phone number..."
@@ -177,7 +169,7 @@ const DonorSignUp = () => {
                 setText={setPhone}
               />
             </div>
-            <div className="flex flex-col w-1/2">
+            <div className="flex flex-col sm:w-1/2">
               <Label className="mt-4 text-eyebrow" text="City" />
               <TextField
                 placeholder="Enter your city..."

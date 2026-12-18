@@ -104,7 +104,7 @@ const DonorRequests = () => {
   return (
     <>
       {/* ---------- Page header ---------- */}
-      <div className="mb-8 flex items-start justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-eyebrow font-semibold text-brand">
             YOUR KINDRED / REQUESTS

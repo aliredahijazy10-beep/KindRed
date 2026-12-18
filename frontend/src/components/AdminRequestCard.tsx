@@ -15,7 +15,7 @@ const AdminRequestCard = ({ request, onView }: adminRequestCardProps) => {
   return (
     <article className="flex flex-col rounded-2xl border border-line bg-white p-6">
       {/* top row: reference + status + urgency */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-eyebrow font-medium text-ink-muted">
           RQ-{request.id} · Created {formatDate(request.created_at)}
         </p>
@@ -52,7 +52,7 @@ const AdminRequestCard = ({ request, onView }: adminRequestCardProps) => {
       </div>
 
       {/* bottom row: response counts + button */}
-      <div className="mt-5 flex items-center justify-between border-t border-line pt-5">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
         <p className="text-eyebrow text-ink-muted">
           <span className="font-semibold text-ink">{total} responses</span>
           {" · "}

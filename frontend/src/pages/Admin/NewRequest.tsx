@@ -93,13 +93,13 @@ const NewRequest = () => {
         publish it.
       </p>
 
-      <div className="flex items-start gap-8">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
         {/* ---------- Left: the form ---------- */}
-        <section className="max-w-3xl flex-1 rounded-2xl border border-line bg-white p-8">
+        <section className="max-w-3xl flex-1 rounded-2xl border border-line bg-white p-5 sm:p-8">
           {/* ---------- Patient ---------- */}
           <h2 className="mb-4 font-semibold text-ink">Patient</h2>
-          <div className="grid grid-cols-2 gap-5">
-            <div className="col-span-2 flex flex-col">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="flex flex-col sm:col-span-2">
               <Label text="Patient name" className={labelClassName} />
               <TextField
                 value={patientName}
@@ -130,8 +130,8 @@ const NewRequest = () => {
 
           {/* ---------- Where and when ---------- */}
           <h2 className="mt-8 mb-4 font-semibold text-ink">Where and when</h2>
-          <div className="grid grid-cols-2 gap-5">
-            <div className="col-span-2 flex flex-col">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="flex flex-col sm:col-span-2">
               <Label text="Hospital" className={labelClassName} />
               <TextField
                 value={hospitalName}
@@ -188,7 +188,7 @@ const NewRequest = () => {
         </section>
 
         {/* ---------- Right: side boxes ---------- */}
-        <aside className="sticky top-8 flex w-72 shrink-0 flex-col gap-5">
+        <aside className="flex w-full flex-col gap-5 lg:sticky lg:top-8 lg:w-72 lg:shrink-0">
           {/* Box 1: live preview of the donor's card (updates while typing) */}
           <div className="rounded-2xl border border-line bg-white p-6">
             <p className="text-eyebrow font-semibold text-ink-muted">

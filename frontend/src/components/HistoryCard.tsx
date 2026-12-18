@@ -28,7 +28,7 @@ const HistoryCard = ({ response, onWithdraw, loading }: historyCardProps) => {
     response.request_status == "open";
 
   return (
-    <article className="flex items-center gap-5 rounded-2xl border border-line bg-white p-6">
+    <article className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:gap-5">
       {/* blood type tile */}
       <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-xl text-brand">
         {BLOOD_TYPE_LABELS[response.blood_type]}
@@ -36,7 +36,7 @@ const HistoryCard = ({ response, onWithdraw, loading }: historyCardProps) => {
 
       {/* request details */}
       <div className="flex-1">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="text-lg font-semibold text-ink">
             {response.patient_name}
           </h3>
@@ -59,7 +59,7 @@ const HistoryCard = ({ response, onWithdraw, loading }: historyCardProps) => {
       </div>
 
       {/* status + withdraw */}
-      <div className="flex shrink-0 flex-col items-end gap-3">
+      <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
         <Badge
           text={RESPONSE_LABELS[response.status]}
           tone={RESPONSE_TONES[response.status]}

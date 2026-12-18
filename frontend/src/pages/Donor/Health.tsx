@@ -141,10 +141,10 @@ const DonorHealth = () => {
         These details help the care team find the right match. Every field is
         optional.
       </p>
-      <div className="flex items-start gap-8">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
         {/* ---------- Left: the form ---------- */}
         <div className="max-w-3xl flex-1">
-          <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
+          <section className="max-w-3xl rounded-2xl border border-line bg-white p-5 sm:p-8">
             {/* ---------- Reminder ---------- */}
             <div className="mb-8 flex max-w-3xl gap-3 rounded-xl bg-sage p-5">
               <span className="text-sage-ink">🛡️</span>
@@ -154,10 +154,10 @@ const DonorHealth = () => {
               </p>
             </div>
 
-            <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
+            <section className="max-w-3xl rounded-2xl border border-line bg-white p-5 sm:p-8">
               {/* ---------- About you ---------- */}
               <h2 className="mb-4 font-semibold text-ink">About you</h2>
-              <div className="grid grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div className="flex flex-col">
                   <Label text="Blood type" className={labelClassName} />
                   <Select
@@ -189,7 +189,7 @@ const DonorHealth = () => {
 
               {/* ---------- Donation ---------- */}
               <h2 className="mt-8 mb-4 font-semibold text-ink">Donation</h2>
-              <div className="grid grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div className="flex flex-col">
                   <Label text="Weight (kg)" className={labelClassName} />
                   <TextField
@@ -243,7 +243,7 @@ const DonorHealth = () => {
         </div>
 
         {/* ---------- Right: side boxes ---------- */}
-        <aside className="sticky top-8 flex w-72 shrink-0 flex-col gap-5">
+        <aside className="flex w-full flex-col gap-5 lg:sticky lg:top-8 lg:w-72 lg:shrink-0">
           {/* Box 1: how complete the profile is */}
           <div className="rounded-2xl border border-line bg-white p-6">
             <p className="text-eyebrow font-semibold text-ink-muted">

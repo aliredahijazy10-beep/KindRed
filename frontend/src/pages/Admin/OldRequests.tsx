@@ -139,7 +139,7 @@ const AdminOldRequests = () => {
   return (
     <>
       {/* ---------- Page header ---------- */}
-      <div className="mb-8 flex items-start justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-eyebrow font-semibold text-forest-700">
             CARE DESK / OLD REQUESTS
@@ -161,7 +161,7 @@ const AdminOldRequests = () => {
       </div>
 
       {/* ---------- 4 summary cards ---------- */}
-      <div className="mb-7 grid grid-cols-4 gap-5">
+      <div className="mb-7 grid grid-cols-2 gap-5 lg:grid-cols-4">
         <div className="rounded-2xl border border-line bg-white p-5">
           <p className="text-sm text-ink-muted">Archived requests</p>
           <p className="mt-3 text-3xl font-semibold text-ink">
@@ -197,7 +197,7 @@ const AdminOldRequests = () => {
       </div>
 
       {/* ---------- The archive ---------- */}
-      <section className="rounded-2xl border border-line bg-white p-7">
+      <section className="rounded-2xl border border-line bg-white p-5 sm:p-7">
         <h2 className="text-xl font-semibold text-ink">Request archive</h2>
         <p className="mt-2 text-sm text-ink-muted">
           Historical records are kept for continuity and follow-up, not shown to
@@ -205,7 +205,7 @@ const AdminOldRequests = () => {
         </p>
 
         {/* filters */}
-        <div className="mt-6 grid grid-cols-4 gap-5">
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col">
             <Label text="Search" className={labelClassName} />
             <TextField
@@ -256,8 +256,8 @@ const AdminOldRequests = () => {
             No old requests match these filters.
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-line">
-            <table className="w-full text-left">
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="w-full min-w-[900px] text-left">
               <thead className="bg-canvas-muted text-eyebrow text-ink-muted">
                 <tr>
                   <th className="px-4 py-3 font-normal">REQUEST / PATIENT</th>
@@ -338,7 +338,7 @@ const AdminOldRequests = () => {
         )}
 
         {/* pages */}
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-eyebrow text-ink-muted">
             Showing {filtered.length == 0 ? 0 : firstIndex + 1}–
             {firstIndex + rows.length} of {filtered.length} records

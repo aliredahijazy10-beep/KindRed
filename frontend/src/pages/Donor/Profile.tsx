@@ -154,18 +154,18 @@ const DonorProfile = () => {
         Keep your contact details current so the care team can reach you.
       </p>
 
-      <div className="flex items-start gap-8">
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
         {/* ---------- Left: the forms ---------- */}
         <div className="max-w-3xl flex-1">
           {/* ---------- Account (read-only) ---------- */}
-          <section className="mb-6 flex max-w-3xl items-center justify-between rounded-2xl border border-line bg-white p-6">
+          <section className="mb-6 flex max-w-3xl flex-col gap-4 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-eyebrow text-ink-muted">
                 Email (used to sign in)
               </p>
               <p className="mt-1 font-semibold text-ink">{email}</p>
             </div>
-            <div className="text-right">
+            <div className="sm:text-right">
               <p className="text-eyebrow text-ink-muted">Member since</p>
               <p className="mt-1 font-semibold text-ink">
                 {memberSince ? formatDate(memberSince) : "—"}
@@ -174,10 +174,10 @@ const DonorProfile = () => {
           </section>
 
           {/* ---------- Contact details ---------- */}
-          <section className="mb-6 max-w-3xl rounded-2xl border border-line bg-white p-8">
+          <section className="mb-6 max-w-3xl rounded-2xl border border-line bg-white p-5 sm:p-8">
             <h2 className="mb-4 font-semibold text-ink">Contact details</h2>
-            <div className="grid grid-cols-2 gap-5">
-              <div className="col-span-2 flex flex-col">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="flex flex-col sm:col-span-2">
                 <Label text="Full name" className={labelClassName} />
                 <TextField
                   value={fullName}
@@ -219,10 +219,10 @@ const DonorProfile = () => {
           </section>
 
           {/* ---------- Password ---------- */}
-          <section className="max-w-3xl rounded-2xl border border-line bg-white p-8">
+          <section className="max-w-3xl rounded-2xl border border-line bg-white p-5 sm:p-8">
             <h2 className="mb-4 font-semibold text-ink">Change password</h2>
-            <div className="grid grid-cols-2 gap-5">
-              <div className="col-span-2 flex flex-col">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="flex flex-col sm:col-span-2">
                 <Label text="Current password" className={labelClassName} />
                 <TextField
                   value={currentPassword}
@@ -268,7 +268,7 @@ const DonorProfile = () => {
         </div>
 
         {/* ---------- Right: side boxes ---------- */}
-        <aside className="sticky top-8 flex w-72 shrink-0 flex-col gap-5">
+        <aside className="flex w-full flex-col gap-5 lg:sticky lg:top-8 lg:w-72 lg:shrink-0">
           {/* Box 1: what the care team sees (updates while typing) */}
           <div className="rounded-2xl border border-line bg-white p-6">
             <p className="text-eyebrow font-semibold text-ink-muted">

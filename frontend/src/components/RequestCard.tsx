@@ -31,7 +31,7 @@ const RequestCard = ({ request, onHelp, loading }: requestCardProps) => {
   return (
     <article className="flex flex-col rounded-2xl border border-line bg-white p-6">
       {/* top row: reference + urgency */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-eyebrow font-medium text-ink-muted">
           RQ-{request.id} · Open
         </p>
@@ -67,7 +67,7 @@ const RequestCard = ({ request, onHelp, loading }: requestCardProps) => {
       </p>
 
       {/* bottom row: my response, or the "I can help" button */}
-      <div className="mt-5 flex items-center justify-between">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         {request.my_response && request.my_response != "cancelled" ? (
           <Badge
             text={`Your response: ${RESPONSE_LABELS[request.my_response]}`}

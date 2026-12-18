@@ -4,8 +4,8 @@ import type { AccountFooterProps } from "../../types/components/account_footer.t
 
 const AccountFooter = ({ className }: AccountFooterProps) => {
   return (
-    <footer className={`bg-canvas-muted h-40 p-7 ${className || ''}`}>
-      <Box className="flex flex-row justify-between items-center">
+    <footer className={`bg-canvas-muted p-7 md:h-40 ${className || ""}`}>
+      <Box className="flex flex-col gap-4 md:flex-row md:justify-between md:items-center">
         <div>
           <Title title="KindRed" className="text-sans font-bold" />
           <p className="text-eyebrow text-gray-600">
@@ -32,7 +32,7 @@ const AccountFooter = ({ className }: AccountFooterProps) => {
         </div>
       </Box>
       <hr className="border-gray-300 mt-4" />
-      <Box className="flex flex-row justify-between items-center mt-4">
+      <Box className="flex flex-col gap-2 mt-4 md:flex-row md:justify-between md:items-center">
         <div>
           <p className="text-small text-gray-600">
             KindRed connects people not, not blood supplies. Donation and

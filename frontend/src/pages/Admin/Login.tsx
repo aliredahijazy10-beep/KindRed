@@ -116,19 +116,15 @@ const AdminLogin = () => {
   return (
     <main>
       <AccountHeader />
-      <article className="flex flex-row mt-8 mb-8 px-6">
-        <Box
-          className="flex flex-col bg-forest-800 rounded-lg p-5"
-          height="680px"
-          width="min(50%)"
-        >
+      <article className="flex flex-col mt-8 mb-8 px-6 lg:flex-row">
+        <Box className="order-last mt-8 flex flex-col bg-forest-800 rounded-lg p-5 lg:order-none lg:mt-0 lg:h-[680px] lg:w-1/2">
           <Title
             title="KINDRED / CARE TEAM"
             className="text-eyebrow text-brand-300"
           />
           <Title
             title="Behind every request, a person."
-            className="text-display text-white font-serif mt-4"
+            className="text-5xl lg:text-display text-white font-serif mt-4"
           />
           <Title
             title="Bring donors, hospitals and hope closer together. A calmer place to coordinate the care that matters."
@@ -143,14 +139,14 @@ const AdminLogin = () => {
                 className="w-40 h-40"
               />
             </Box>
-            <span className="mr-70 mb-20 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
+            <span className="mr-32 mb-20 sm:mr-70 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
               <span className="text-brand text-xl">♡</span>
               <Title
                 title="People helping people"
                 className="ml-1 text-eyebrow font-bold"
               />
             </span>
-            <span className="tracking-widest ml-70 mt-30 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
+            <span className="tracking-widest ml-32 mt-30 sm:ml-70 absolute bg-white rounded-lg w-40 h-10 flex items-center justify-center">
               <Title title="A+ O− B+" className="text-brand" />
             </span>
           </Box>
@@ -161,7 +157,7 @@ const AdminLogin = () => {
           />
         </Box>
 
-        <Box className="flex flex-col rounded-lg p-5 pl-10" width="min(50%)">
+        <Box className="flex w-full flex-col rounded-lg lg:w-1/2 lg:p-5 lg:pl-10">
           <Title title="CARE TEAM ACCESS" className="text-eyebrow text-brand" />
           <Title
             title="Welcome to your care desk."
