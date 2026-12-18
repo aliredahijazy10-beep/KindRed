@@ -11,6 +11,17 @@ const NAV_ITEMS = [
   { to: "/donor_profile", label: "Update profile", icon: "☺" },
 ];
 
+// The 4 steps shown in the tall sidebar box
+const STEPS = [
+  {
+    title: "Keep your health page current",
+    text: "The care team uses it to keep you safe.",
+  },
+  { title: "Offer to help", text: 'Tap "I can help" on a matching request.' },
+  { title: "Wait for the care team", text: "They confirm you and call you." },
+  { title: "Donate", text: "Your visit is recorded in your history." },
+];
+
 const DonorLayout = () => {
   const navigate = useNavigate();
 
@@ -46,9 +57,7 @@ const DonorLayout = () => {
           <span className="flex size-9 items-center justify-center rounded-full bg-brand-100 text-eyebrow font-semibold text-brand">
             {initials}
           </span>
-          <span className="text-sm font-semibold text-ink">
-            {fullName}
-          </span>
+          <span className="text-sm font-semibold text-ink">{fullName}</span>
         </div>
       </header>
 
@@ -88,10 +97,36 @@ const DonorLayout = () => {
 
           <button
             onClick={sign_out}
-            className="mt-8 text-sm text-ink-muted hover:text-ink hover:cursor-pointer"
+            className="mt-8 self-start text-sm text-ink-muted hover:text-ink hover:cursor-pointer"
           >
             ⎋ Sign out
           </button>
+
+          {/* ---------- Tall box: sticks to the screen while you scroll ---------- */}
+          <div className="sticky top-8 mt-8 rounded-xl border border-line bg-canvas p-4">
+            <p className="text-eyebrow font-semibold text-forest-700">
+              HOW GIVING WORKS
+            </p>
+            <ol className="mt-4 flex flex-col gap-4">
+              {STEPS.map((step, index) => (
+                <li key={step.title} className="flex gap-3">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-eyebrow font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-ink">
+                      {step.title}
+                    </p>
+                    <p className="text-eyebrow text-ink-muted">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 border-t border-line pt-4 text-eyebrow text-ink-muted">
+              KindRed connects people. Medical staff always make the final
+              decision.
+            </p>
+          </div>
         </aside>
 
         {/* ---------- The current page ---------- */}
