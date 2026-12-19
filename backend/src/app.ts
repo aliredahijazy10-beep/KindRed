@@ -3,6 +3,7 @@ dotenv.config();
 import cookieParser from "cookie-parser";
 import express from "express";
 import cors from "cors";
+import path from "path";
 import userRoutes from "./routes/user_routes.js";
 import requestRoutes from "./routes/request_routes.js";
 import donorRoutes from "./routes/donor_routes.js";
@@ -35,6 +36,19 @@ app.use("/requests", requestRoutes);
 app.use("/donors", donorRoutes);
 app.use("/responses", responseRoutes);
 app.use("/admins", adminRoutes);
+
+// ---------- Online: also send the React pages ----------
+// "npm run build" in frontend creates frontend/dist. The backend sends those
+// files, so the site and the API share one address (and one login cookie).
+if (process.env.NODE_ENV === "production") {
+  const frontendDist = path.join(import.meta.dirname, "../../frontend/dist");
+  app.use(express.static(frontendDist));
+
+  // Any other page (e.g. /admin_requests/7 after a refresh) → React decides
+  app.get("/{*page}", (req, res) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`Server is listening on port ${PORT}`);

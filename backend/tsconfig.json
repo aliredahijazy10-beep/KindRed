@@ -39,6 +39,8 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
+    "skipLibCheck": true
   },
+  // only compile the app (prisma7.config.ts is for the Prisma CLI, not the app)
+  "include": ["src"]
 }
