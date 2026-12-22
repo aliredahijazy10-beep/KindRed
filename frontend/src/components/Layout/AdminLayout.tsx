@@ -1,8 +1,11 @@
+import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router";
 import logo from "../../assets/icons/kindred-icon-1024.png";
 import AccountFooter from "../Footer/AccountFooter.tsx";
 import { getFullNameFromCookie } from "../../utils/cookies";
 import { logoutApi } from "../../utils/apis/auth/logout_apis";
+import { useAppDispatch } from "../../redux/store/hooks";
+import { clearState } from "../../redux/store/clear_state";
 
 const NAV_ITEMS = [
   { to: "/admin_requests", label: "Requests", icon: "▤", end: false },
@@ -22,6 +25,14 @@ const STEPS = [
 
 const AdminLayout = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
+
+  // the next person who signs in on this computer never sees this person's data.
+  useEffect(() => {
+    return () => {
+      dispatch(clearState());
+    };
+  }, []);
 
   const fullName = getFullNameFromCookie();
   const initials = fullName

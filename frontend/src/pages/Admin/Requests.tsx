@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import AdminRequestCard from "../../components/AdminRequestCard";
 import Message from "../../components/Message";
-import type {
-  adminRequestType,
-  adminStatusFilterType,
-} from "../../types/apis/requests/admin_requests";
-import { getAdminRequestsApi } from "../../utils/apis/requests/get_admin_requests_apis";
+import type { adminStatusFilterType } from "../../types/apis/requests/admin_requests";
+import { useAppDispatch, useAppSelector } from "../../redux/store/hooks";
+import { getAdminRequests } from "../../redux/features/admin_requests/admin_requests_slice";
 
 const TABS: { value: adminStatusFilterType; label: string }[] = [
   { value: "open", label: "Open" },
@@ -18,35 +16,33 @@ const TABS: { value: adminStatusFilterType; label: string }[] = [
 const AdminRequests = () => {
   const navigate = useNavigate();
 
-  const [requests, setRequests] = useState<adminRequestType[]>([]);
-  const [status, setStatus] = useState<adminStatusFilterType>("open");
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string>("");
+  const dispatch = useAppDispatch();
 
-  // Load on first visit, and again every time a tab is clicked
+  const {
+    requests: all,
+    loading,
+    error,
+  } = useAppSelector((state) => state.adminRequests);
+  const [status, setStatus] = useState<adminStatusFilterType>("open");
+
   useEffect(() => {
     const load = async () => {
-      setLoading(true);
-      const result = await getAdminRequestsApi(status);
-      setLoading(false);
-
-      if (result.status == "error") {
-        if (result.unauthorized) {
-          navigate("/admin_login"); // not signed in as an admin
-          return;
-        }
-        setError(result.text || "Something went wrong");
-        return;
-      }
-
-      setError("");
-      setRequests(result.requests ?? []);
+      const result = await dispatch(getAdminRequests()).unwrap();
+      if (result.unauthorized) navigate("/admin_login"); // not signed in as an admin
     };
     load();
-  }, [status]);
+  }, []);
+
+  const requests = all.filter(
+    (r: (typeof all)[number]) => status == "" || r.status == status,
+  );
 
   // Total donors waiting for an answer, across the listed requests
-  const waiting = requests.reduce((sum, r) => sum + r.responses.pending, 0);
+  const waiting = requests.reduce(
+    (sum: number, r: (typeof requests)[number]) =>
+      sum + r.responses.pending,
+    0,
+  );
 
   return (
     <>
@@ -100,7 +96,9 @@ const AdminRequests = () => {
       </div>
 
       <p className="mt-6 mb-5 text-sm font-semibold text-ink">
-        {loading ? "Loading..." : `${requests.length} requests`}
+        {loading && all.length == 0
+          ? "Loading..."
+          : `${requests.length} requests`}
       </p>
 
       {/* ---------- Cards (or error / empty) ---------- */}
@@ -112,7 +110,7 @@ const AdminRequests = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          {requests.map((request) => (
+          {requests.map((request: (typeof requests)[number]) => (
             <AdminRequestCard
               key={request.id}
               request={request}
