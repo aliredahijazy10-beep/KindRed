@@ -5,31 +5,29 @@ import RequestCard from "../../components/RequestCard";
 import Message from "../../components/Message";
 import Badge from "../../components/Badge";
 import type { messageProps } from "../../types/components/message";
-import type {
-  donorRequestType,
-  donorRequestsFiltersType,
-} from "../../types/apis/requests/donor_requests";
-import { getDonorRequestsApi } from "../../utils/apis/requests/get_donor_requests_apis";
+import type { donorRequestsFiltersType } from "../../types/apis/requests/donor_requests";
 import { respondToRequestApi } from "../../utils/apis/requests/respond_to_request_apis";
 import {
   BLOOD_TYPE_LABELS,
   BLOOD_TYPE_OPTIONS,
   URGENCY_OPTIONS,
 } from "../../utils/labels";
-
-const NO_FILTERS: donorRequestsFiltersType = {
-  blood_type: "",
-  city: "",
-  urgency: "",
-};
+import { useAppDispatch, useAppSelector } from "../../redux/store/hooks";
+import {
+  getDonorRequests,
+  NO_FILTERS,
+  updateFilters,
+  updateMyResponseInState,
+} from "../../redux/features/donor_requests/donor_requests_slice";
 
 const DonorRequests = () => {
   const navigate = useNavigate();
 
-  const [requests, setRequests] = useState<donorRequestType[]>([]);
-  const [cities, setCities] = useState<string[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string>("");
+  const dispatch = useAppDispatch();
+
+  const { requests, cities, filters, loading, error } = useAppSelector(
+    (state) => state.donorRequests,
+  );
   const [message, setMessage] = useState<messageProps>({
     text: "",
     status: null,
@@ -37,36 +35,22 @@ const DonorRequests = () => {
   const [sendingId, setSendingId] = useState<number | null>(null);
 
   // draft = selected in the dropdowns, filters = applied
-  const [draft, setDraft] = useState<donorRequestsFiltersType>(NO_FILTERS);
-  const [filters, setFilters] = useState<donorRequestsFiltersType>(NO_FILTERS);
+  const [draft, setDraft] = useState<donorRequestsFiltersType>(filters);
 
+  // Load when the page opens, and again when the applied filters change
   useEffect(() => {
     const load = async () => {
-      setLoading(true);
-      const result = await getDonorRequestsApi(filters);
-      setLoading(false);
-
-      if (result.status == "error") {
-        if (result.unauthorized) {
-          navigate("/");
-          return;
-        }
-        setError(result.text || "Something went wrong");
-        return;
-      }
-
-      setError("");
-      setRequests(result.requests ?? []);
-      setCities(result.cities ?? []);
+      const result = await dispatch(getDonorRequests(filters)).unwrap();
+      if (result.unauthorized) navigate("/");
     };
     load();
   }, [filters]);
 
-  const apply_filters = () => setFilters(draft);
+  const apply_filters = () => dispatch(updateFilters(draft));
 
   const reset_filters = () => {
     setDraft(NO_FILTERS);
-    setFilters(NO_FILTERS);
+    dispatch(updateFilters(NO_FILTERS));
   };
 
   const i_can_help = async (request_id: number) => {
@@ -83,11 +67,7 @@ const DonorRequests = () => {
       return;
     }
 
-    setRequests((list) =>
-      list.map((r) =>
-        r.id == request_id ? { ...r, my_response: "pending" } : r,
-      ),
-    );
+    dispatch(updateMyResponseInState({ request_id, my_response: "pending" }));
     setMessage({ status: "success", text: result.text });
   };
 
@@ -191,7 +171,9 @@ const DonorRequests = () => {
       {/* ---------- Result count + message ---------- */}
       <div className="mt-8 mb-5 flex items-center justify-between">
         <p className="text-sm font-semibold text-ink">
-          {loading ? "Loading..." : `${requests.length} matching requests`}
+          {loading && requests.length == 0
+            ? "Loading..."
+            : `${requests.length} matching requests`}
         </p>
         <p className="text-eyebrow text-ink-muted">Sort: Newest first ↓</p>
       </div>
