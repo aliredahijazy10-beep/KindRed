@@ -5,8 +5,8 @@ import Label from "../../components/Label";
 import Message from "../../components/Message";
 import Select from "../../components/Select";
 import TextField from "../../components/TextField";
-import type { adminRequestType } from "../../types/apis/requests/admin_requests";
-import { getAdminRequestsApi } from "../../utils/apis/requests/get_admin_requests_apis";
+import { useAppDispatch, useAppSelector } from "../../redux/store/hooks";
+import { getAdminRequests } from "../../redux/features/admin_requests/admin_requests_slice";
 import { getMyAdminApi } from "../../utils/apis/admins/get_my_admin_apis";
 import { BLOOD_TYPE_LABELS, formatDate } from "../../utils/labels";
 
@@ -33,11 +33,13 @@ const formatMonth = (iso: string) =>
 const AdminOldRequests = () => {
   const navigate = useNavigate();
 
-  const [archived, setArchived] = useState<adminRequestType[]>([]);
+  const dispatch = useAppDispatch();
+
+  const { requests, loading, error } = useAppSelector(
+    (state) => state.adminRequests,
+  );
   const [adminName, setAdminName] = useState<string>("");
   const [organization, setOrganization] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string>("");
 
   // filters
   const [search, setSearch] = useState<string>("");
@@ -50,25 +52,14 @@ const AdminOldRequests = () => {
     const load = async () => {
       // both calls run at the same time
       const [requestsResult, adminResult] = await Promise.all([
-        getAdminRequestsApi(""), // "" = every status
+        dispatch(getAdminRequests()).unwrap(),
         getMyAdminApi(),
       ]);
-      setLoading(false);
 
-      if (requestsResult.status == "error") {
-        if (requestsResult.unauthorized) {
-          navigate("/admin_login");
-          return;
-        }
-        setError(requestsResult.text || "Something went wrong");
+      if (requestsResult.unauthorized) {
+        navigate("/admin_login");
         return;
       }
-
-      // keep only the requests that are no longer open, newest closed first
-      const old = (requestsResult.requests ?? [])
-        .filter((r) => r.status != "open")
-        .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
-      setArchived(old);
 
       if (adminResult.admin) {
         setAdminName(adminResult.admin.full_name);
@@ -77,6 +68,11 @@ const AdminOldRequests = () => {
     };
     load();
   }, []);
+
+  // keep only the requests that are no longer open, newest closed first
+  const archived = requests
+    .filter((r) => r.status != "open")
+    .sort((a, b) => b.updated_at.localeCompare(a.updated_at));
 
   // go back to page 1 whenever a filter changes
   useEffect(() => {
@@ -132,7 +128,7 @@ const AdminOldRequests = () => {
   const firstIndex = (page - 1) * PAGE_SIZE;
   const rows = filtered.slice(firstIndex, firstIndex + PAGE_SIZE);
 
-  if (loading) {
+  if (loading && requests.length == 0) {
     return <p className="text-ink-muted">Loading...</p>;
   }
 
