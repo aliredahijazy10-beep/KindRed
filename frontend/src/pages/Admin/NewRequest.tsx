@@ -23,6 +23,8 @@ import {
   formatDateTime,
 } from "../../utils/labels";
 import { URGENCY_TONES } from "../../utils/tones";
+import { useAppDispatch } from "../../redux/store/hooks";
+import { addRequestToState } from "../../redux/features/admin_requests/admin_requests_slice";
 
 const inputClassName =
   "text-eyebrow h-9 bg-white mt-2 border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2";
@@ -30,6 +32,7 @@ const labelClassName = "text-eyebrow font-semibold text-ink";
 
 const NewRequest = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const [patientName, setPatientName] = useState<string>("");
   const [bloodType, setBloodType] = useState<string>("");
@@ -76,7 +79,21 @@ const NewRequest = () => {
       return;
     }
 
-    // 3. go to the new request's page
+    // 3. add it to the shared list, so the Requests page has it right away
+    const now = new Date().toISOString();
+    dispatch(
+      addRequestToState({
+        ...body,
+        id: response.id!,
+        needed_by_date: body.needed_by_date.toISOString(), // the store keeps text, not Date objects
+        status: "open",
+        created_at: now,
+        updated_at: now,
+        responses: { total: 0, pending: 0, accepted: 0, donated: 0 },
+      }),
+    );
+
+    // 4. go to the new request's page
     navigate(`/admin_requests/${response.id}`);
   };
 
