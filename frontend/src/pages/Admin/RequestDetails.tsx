@@ -24,6 +24,8 @@ import {
   RESPONSE_TONES,
   URGENCY_TONES,
 } from "../../utils/tones";
+import { useAppDispatch } from "../../redux/store/hooks";
+import { updateRequestInState } from "../../redux/features/admin_requests/admin_requests_slice";
 
 type decisionType = "accepted" | "rejected" | "donated";
 
@@ -47,6 +49,7 @@ const ACTIONS: Record<
 
 const RequestDetails = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const { request_id } = useParams(); // the :request_id part of the URL
 
   const [request, setRequest] = useState<adminRequestType | null>(null);
@@ -73,6 +76,8 @@ const RequestDetails = () => {
     setError("");
     setRequest(result.request ?? null);
     setResponders(result.responders ?? []);
+    // keep the shared list (Requests and Old requests pages) up to date too
+    if (result.request) dispatch(updateRequestInState(result.request));
   };
 
   useEffect(() => {
