@@ -3,13 +3,12 @@ import { useNavigate } from "react-router";
 import HistoryCard from "../../components/HistoryCard";
 import Message from "../../components/Message";
 import type { messageProps } from "../../types/components/message";
-import type {
-  donorHistorySummaryType,
-  donorResponseType,
-} from "../../types/apis/responses/donor_history";
-import { getDonorHistoryApi } from "../../utils/apis/responses/get_donor_history_apis";
+import type { donorResponseType } from "../../types/apis/responses/donor_history";
 import { withdrawResponseApi } from "../../utils/apis/responses/withdraw_response_apis";
 import { formatDate } from "../../utils/labels";
+import { useAppDispatch, useAppSelector } from "../../redux/store/hooks";
+import { getDonorHistory } from "../../redux/features/donor_history/donor_history_slice";
+import { updateMyResponseInState } from "../../redux/features/donor_requests/donor_requests_slice";
 
 type tabType = "all" | "active" | "donated" | "past";
 
@@ -33,11 +32,13 @@ const matchesTab = (response: donorResponseType, tab: tabType) => {
 const DonorHistory = () => {
   const navigate = useNavigate();
 
-  const [responses, setResponses] = useState<donorResponseType[]>([]);
-  const [summary, setSummary] = useState<donorHistorySummaryType | null>(null);
+  const dispatch = useAppDispatch();
+
+  // my responses, from the store
+  const { responses, summary, loading, error } = useAppSelector(
+    (state) => state.donorHistory,
+  );
   const [tab, setTab] = useState<tabType>("all");
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string>("");
   const [message, setMessage] = useState<messageProps>({
     text: "",
     status: null,
@@ -45,21 +46,8 @@ const DonorHistory = () => {
   const [sendingId, setSendingId] = useState<number | null>(null);
 
   const load = async () => {
-    const result = await getDonorHistoryApi();
-    setLoading(false);
-
-    if (result.status == "error") {
-      if (result.unauthorized) {
-        navigate("/"); // not signed in as a donor
-        return;
-      }
-      setError(result.text || "Something went wrong");
-      return;
-    }
-
-    setError("");
-    setResponses(result.responses ?? []);
-    setSummary(result.summary ?? null);
+    const result = await dispatch(getDonorHistory()).unwrap();
+    if (result.unauthorized) navigate("/"); 
   };
 
   // load once, when the page opens
@@ -67,7 +55,7 @@ const DonorHistory = () => {
     load();
   }, []);
 
-  const withdraw = async (response_id: number) => {
+  const withdraw = async (response_id: number, request_id: number) => {
     if (
       !window.confirm(
         "Withdraw your response? The care team will no longer count on you for this request.",
@@ -85,7 +73,13 @@ const DonorHistory = () => {
       return;
     }
     setMessage({ status: result.status, text: result.text });
-    if (result.status == "success") load(); // refresh the list and the numbers
+    if (result.status == "success") {
+      load(); // refresh the list and the numbers
+      // the Requests page shows "I can help" again for this request
+      dispatch(
+        updateMyResponseInState({ request_id, my_response: "cancelled" }),
+      );
+    }
   };
 
   // the tab filters what we already have: no new call to the server
@@ -160,7 +154,7 @@ const DonorHistory = () => {
       </div>
 
       {/* ---------- List (or loading / error / empty) ---------- */}
-      {loading ? (
+      {loading && responses.length == 0 ? (
         <p className="text-ink-muted">Loading...</p>
       ) : error ? (
         <Message status="error" text={error} />
@@ -187,7 +181,9 @@ const DonorHistory = () => {
               key={response.response_id}
               response={response}
               loading={sendingId == response.response_id}
-              onWithdraw={() => withdraw(response.response_id)}
+              onWithdraw={() =>
+                withdraw(response.response_id, response.request_id)
+              }
             />
           ))}
         </div>
